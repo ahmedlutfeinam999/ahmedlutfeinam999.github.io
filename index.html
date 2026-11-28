@@ -2,1570 +2,1040 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ahmed Lutfe Inam | Analog IC Design</title>
-  <meta name="description" content="Analog and mixed-signal IC design portfolio: Cadence Virtuoso projects on GPDK 90 nm with schematic, layout, DRC, LVS and extraction evidence.">
-  <meta property="og:title" content="Ahmed Lutfe Inam | Analog IC Design">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ahmed Lutfe Inam | Analog &amp; Custom IC Design Engineer</title>
+  <meta name="description" content="Ahmed Lutfe Inam, Analog &amp; Custom IC Design Engineer (Trainee Engineer, Memory Circuit Simulation at Ulkasemi). Cadence Virtuoso projects on GPDK 90 nm with schematic, layout, DRC, LVS and extraction evidence.">
+  <meta property="og:title" content="Ahmed Lutfe Inam | Analog &amp; Custom IC Design Engineer">
   <meta property="og:description" content="Analog and mixed-signal IC design portfolio: Cadence Virtuoso projects on GPDK 90 nm with schematic, layout, DRC, LVS and extraction evidence.">
   <meta property="og:type" content="website">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#050505">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-  <!-- Fonts: Instrument Serif (display), Inter Tight (body), JetBrains Mono (technical) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Theme hydration (no flash) + preloader gate -->
   <script>
     (function () {
-      var root = document.documentElement;
+      var r = document.documentElement;
       try {
-        var saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') {
-          root.setAttribute('data-theme', saved);
-        } else {
-          root.setAttribute('data-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        }
-      } catch (e) {
-        root.setAttribute('data-theme', 'dark');
-      }
+        var t = localStorage.getItem('theme');
+        r.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t
+          : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      } catch (e) {}
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('motion');
+      setTimeout(function () { if (!window.__booted) r.classList.remove('motion'); }, 5000);
     })();
   </script>
 
   <style>
-    /* ==========================================================================
-       1. TOKENS
-       ========================================================================== */
+    /* ==================================================================
+       TOKENS
+       ================================================================== */
     :root {
-      --serif: 'Instrument Serif', 'Times New Roman', serif;
-      --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      --gutter: clamp(20px, 4vw, 56px);
-      --maxw: 1320px;
+      --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-lg: 22px; --r-md: 16px; --r-sm: 10px;
+      --maxw: 1120px;
+      --pad: clamp(18px, 4vw, 32px);
     }
-
-    /* Dark: warm ink + ivory + ember */
     [data-theme="dark"] {
-      --bg: #0A0A0B;
-      --bg2: #111113;
-      --surface: #151517;
-      --surface2: #1C1C1F;
-      --bg-glass: rgba(10, 10, 11, 0.72);
-      --text: #EFEBE3;
-      --muted: #9A958B;
-      --faint: #6F6B63;
-      --line: rgba(239, 235, 227, 0.12);
-      --line2: rgba(239, 235, 227, 0.24);
-      --grid: rgba(239, 235, 227, 0.045);
-      --accent: #FF6B3D;
-      --accent-ink: #FF6B3D;
-      --accent-soft: rgba(255, 107, 61, 0.13);
-      --on-accent: #0A0A0B;
-      --grain: 0.07;
+      --bg: #050505;
+      --text: #F4F3F0; --muted: #8E8C88; --faint: #5B5A57;
+      --line: rgba(255, 255, 255, 0.07);
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass-2: rgba(255, 255, 255, 0.055);
+      --glass-brd: rgba(255, 255, 255, 0.085);
+      --glass-hi: rgba(255, 255, 255, 0.16);
+      --shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 24px 60px -24px rgba(0,0,0,.8);
+      --accent: #FF6B1A; --accent-2: #FFA15E;
+      --accent-soft: rgba(255, 107, 26, 0.13);
+      --on-accent: #0A0A0A;
+      --rim: rgba(255, 150, 80, 0.95); --glow-1: rgba(255, 107, 26, 0.55); --glow-2: rgba(255, 80, 0, 0.28);
+      --dot: rgba(255, 255, 255, 0.06);
     }
-
-    /* Light: warm paper + ink + vermilion */
     [data-theme="light"] {
-      --bg: #EEEAE2;
-      --bg2: #E6E1D6;
-      --surface: #F6F3EC;
-      --surface2: #FFFFFF;
-      --bg-glass: rgba(238, 234, 226, 0.76);
-      --text: #121212;
-      --muted: #5C5850;
-      --faint: #8A857B;
-      --line: rgba(18, 18, 18, 0.14);
-      --line2: rgba(18, 18, 18, 0.3);
-      --grid: rgba(18, 18, 18, 0.05);
-      --accent: #E8461A;
-      --accent-ink: #C23410;
-      --accent-soft: rgba(232, 70, 26, 0.1);
+      --bg: #F4F3F0;
+      --text: #0D0D0C; --muted: #5E5C58; --faint: #96938E;
+      --line: rgba(10, 10, 10, 0.08);
+      --glass: rgba(255, 255, 255, 0.55);
+      --glass-2: rgba(255, 255, 255, 0.8);
+      --glass-brd: rgba(10, 10, 10, 0.08);
+      --glass-hi: rgba(10, 10, 10, 0.16);
+      --shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 40px -20px rgba(60,30,10,.18);
+      --accent: #EE5A0B; --accent-2: #FF8B42;
+      --accent-soft: rgba(238, 90, 11, 0.09);
       --on-accent: #FFFFFF;
-      --grain: 0.11;
+      --rim: rgba(255, 120, 40, 0.9); --glow-1: rgba(255, 120, 40, 0.38); --glow-2: rgba(255, 140, 60, 0.2);
+      --dot: rgba(10, 10, 10, 0.07);
     }
 
-    /* ==========================================================================
-       2. RESET & BASE
-       ========================================================================== */
+    /* ==================================================================
+       BASE
+       ================================================================== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      font-size: 16px;
-      background: var(--bg);
-      color: var(--text);
-      -webkit-text-size-adjust: 100%;
-    }
+    html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
     html.lenis, html.lenis body { height: auto; }
-    .lenis.lenis-smooth { scroll-behavior: auto !important; }
     .lenis.lenis-stopped { overflow: hidden; }
-    html.menu-open { overflow: hidden; }
-
     body {
-      font-family: var(--sans);
-      line-height: 1.6;
-      overflow-x: clip;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--sans); font-size: 15px; line-height: 1.65; letter-spacing: -.003em;
+      background: var(--bg); color: var(--text); overflow-x: clip;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
     }
-
-    a { color: inherit; }
-    ul { list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    ul, ol { list-style: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
     ::selection { background: var(--accent); color: var(--on-accent); }
-
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-    .skip {
-      position: absolute; top: -100px; left: 16px; z-index: 5000;
-      background: var(--accent); color: var(--on-accent);
-      padding: 10px 18px; border-radius: 999px;
-      font-family: var(--mono); font-size: .82rem; text-decoration: none;
-    }
-    .skip:focus { top: 16px; }
-
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    .mono { font-family: var(--mono); }
+    .skip { position: fixed; top: -60px; left: 16px; z-index: 999; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 13px; }
+    .skip:focus { top: 14px; }
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 8px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-
-    /* View-transition circular theme reveal */
+    ::-webkit-scrollbar-thumb { background: var(--glass-hi); border-radius: 8px; }
     ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-    ::view-transition-old(root) { z-index: 1; }
     ::view-transition-new(root) { z-index: 2; }
 
-    /* Film grain */
-    .grain {
-      position: fixed; inset: 0; z-index: 1000; pointer-events: none;
-      opacity: var(--grain);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-    }
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+    section { position: relative; padding: clamp(72px, 11vh, 120px) 0; scroll-margin-top: 20px; }
+    main, footer { position: relative; z-index: 1; }
 
-    /* Scroll progress */
-    .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 1100; pointer-events: none; }
-    .progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-
-    /* Custom cursor (fine pointers only) */
-    .cursor {
-      position: fixed; top: 0; left: 0; z-index: 4000; pointer-events: none;
-      width: 10px; height: 10px; border-radius: 50%;
-      background: var(--accent);
-      display: none; align-items: center; justify-content: center;
-      opacity: 0;
-      transition: width .35s var(--ease), height .35s var(--ease), background .3s, opacity .3s, border-color .3s;
-      border: 1px solid transparent;
-    }
-    .has-cursor .cursor { display: flex; }
-    .cursor.on { opacity: 1; }
-    .cursor.link { width: 54px; height: 54px; background: var(--accent-soft); border-color: var(--accent); }
-    .cursor.view { width: 92px; height: 92px; }
-    .cursor span {
-      font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--on-accent); opacity: 0; transition: opacity .2s;
-    }
-    .cursor.view span { opacity: 1; }
-    .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
-
-    /* ==========================================================================
-       4. HEADER & NAV
-       ========================================================================== */
-    .site-header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 18px var(--gutter);
-    }
-    .site-header::before {
-      content: ""; position: absolute; inset: 0; z-index: -1;
-      background: var(--bg-glass);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-      opacity: 0; transition: opacity .4s ease;
-    }
-    .site-header.scrolled::before, .site-header.open::before { opacity: 1; }
-
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-family: var(--mono); font-weight: 600; font-size: .86rem; letter-spacing: -.01em;
-      text-decoration: none; color: var(--text);
-    }
-    .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2.4s infinite ease-in-out; }
-    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .55; } }
-
-    .nav { display: flex; align-items: center; gap: 2px; }
-    .nav a {
-      position: relative;
-      font-family: var(--mono); font-size: .74rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
-      color: var(--muted); text-decoration: none; padding: 9px 14px; border-radius: 999px;
-      transition: color .3s ease, background .3s ease;
-    }
-    .nav a:hover { color: var(--text); }
-    .nav a.active { color: var(--accent-ink); background: var(--accent-soft); }
-
-    .bar-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 42px; height: 42px; border-radius: 50%;
-      border: 1px solid var(--line2); background: transparent; color: var(--text);
-      cursor: pointer; transition: border-color .3s, color .3s, background .3s;
-    }
-    .icon-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
-    .menu-btn { display: none; }
-    [data-theme="dark"] #icon-moon { display: none; }
-    [data-theme="light"] #icon-sun { display: none; }
-    #theme svg { transition: transform .6s var(--ease); }
-    #theme:hover svg { transform: rotate(40deg); }
-
-    /* Mobile overlay (sibling of header so fixed positioning is reliable) */
-    .mobile-nav {
-      position: fixed; inset: 0; z-index: 850;
+    /* ==================================================================
+       BACKGROUND: dot grid + eclipse horizon in the hero
+       ================================================================== */
+    .dots { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 22px 22px;
+      -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%); mask-image: linear-gradient(to bottom, #000, transparent 70%); }
+    .grain { position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .horizon { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .horizon .flare { position: absolute; left: 50%; top: 64%; width: 70vw; height: 30vh; translate: -50% -50%; border-radius: 50%;
+      background: radial-gradient(closest-side, var(--glow-1), transparent); filter: blur(30px); opacity: .9; will-change: transform; }
+    .horizon .arc { position: absolute; left: 50%; top: 70%; width: 200vw; height: 200vw; translate: -50% 0; border-radius: 50%;
       background: var(--bg);
-      display: flex; flex-direction: column; justify-content: center; gap: 6px;
-      padding: 100px var(--gutter) 40px;
-      visibility: hidden; opacity: 0;
-      transition: opacity .4s ease, visibility 0s linear .4s;
-    }
-    .mobile-nav.open { visibility: visible; opacity: 1; transition: opacity .4s ease, visibility 0s; }
-    .mobile-nav a {
-      font-family: var(--serif); font-size: clamp(2.6rem, 11vw, 4.2rem); line-height: 1.05;
-      text-decoration: none; color: var(--text);
-      transform: translateY(24px); opacity: 0;
-      transition: transform .6s var(--ease), opacity .6s var(--ease), color .2s;
-    }
-    .mobile-nav a small { font-family: var(--mono); font-size: .7rem; color: var(--accent-ink); vertical-align: top; margin-right: 10px; letter-spacing: .1em; }
-    .mobile-nav.open a { transform: none; opacity: 1; }
-    .mobile-nav.open a:nth-child(1) { transition-delay: .05s; }
-    .mobile-nav.open a:nth-child(2) { transition-delay: .1s; }
-    .mobile-nav.open a:nth-child(3) { transition-delay: .15s; }
-    .mobile-nav.open a:nth-child(4) { transition-delay: .2s; }
-    .mobile-nav.open a:nth-child(5) { transition-delay: .25s; }
-    .mobile-nav a:hover { color: var(--accent-ink); }
+      box-shadow: 0 -1px 0 0 var(--rim), 0 -10px 40px -4px var(--glow-1), 0 -60px 160px 10px var(--glow-2); }
+    .horizon .arc::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+      background: radial-gradient(50% 3% at 50% 0%, rgba(255,190,140,.35), transparent); }
+    .motion .horizon .arc, .motion .horizon .flare { animation: breathe 7s ease-in-out infinite alternate; }
+    @keyframes breathe { from { filter: brightness(.9); } to { filter: brightness(1.12); } }
+    .motion .horizon .flare { animation-name: breathe2; }
+    @keyframes breathe2 { from { opacity: .7; } to { opacity: 1; } }
+    .motion .horizon { opacity: 0; transition: opacity 1.8s ease .2s; }
+    .motion.ready .horizon { opacity: 1; }
 
-    /* ==========================================================================
-       5. LAYOUT PRIMITIVES
-       ========================================================================== */
-    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
-    section { position: relative; padding: clamp(90px, 14vh, 160px) 0; }
-    .mono { font-family: var(--mono); }
-
-    .sec-kicker {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-family: var(--mono); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--accent-ink);
+    /* ==================================================================
+       GLASS PRIMITIVE
+       ================================================================== */
+    .glass {
+      position: relative; background: var(--glass); border: 1px solid var(--glass-brd); border-radius: var(--r-lg);
+      backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
+      box-shadow: var(--shadow);
     }
-    .sec-kicker::before { content: ""; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); }
-
-    .sec {
-      font-family: var(--serif); font-weight: 400;
-      font-size: clamp(3rem, 8.2vw, 7.6rem);
-      line-height: .95; letter-spacing: -.025em;
-      margin-top: 18px; text-wrap: balance;
+    .spot { isolation: isolate; }
+    .spot::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s ease;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 60%);
     }
-    .sec .w, .mail .w {
-      display: inline-block; overflow: hidden; vertical-align: top;
-      padding: .08em .06em .18em; margin: -.08em -.06em -.18em;
+    .spot::after {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .5s ease;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--accent), transparent 65%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     }
-    .sec .c, .mail .c { display: inline-block; will-change: transform; }
-    .sec-sub { margin-top: 22px; max-width: 520px; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
-    .sec-header { margin-bottom: clamp(40px, 7vw, 80px); }
+    .spot:hover::before, .spot:hover::after { opacity: 1; }
 
-    .chip {
-      display: inline-flex; align-items: center;
-      font-family: var(--mono); font-size: .74rem; font-weight: 500;
-      padding: 6px 14px; border-radius: 999px;
-      border: 1px solid var(--line2); color: var(--text); background: transparent;
-      transition: border-color .3s, color .3s, background .3s;
+    /* ==================================================================
+       MOTION
+       ================================================================== */
+    .motion [data-r] { opacity: 0; translate: 0 16px; filter: blur(6px); transition: opacity .9s var(--ease), translate 1s var(--ease), filter .9s var(--ease); transition-delay: var(--d, 0ms); }
+    .motion [data-r].in { opacity: 1; translate: 0 0; filter: blur(0); }
+    .motion .hero [data-h] { opacity: 0; translate: 0 14px; filter: blur(8px); transition: opacity 1s var(--ease), translate 1.1s var(--ease), filter 1s var(--ease); transition-delay: var(--d, 0ms); }
+    .motion.ready .hero [data-h] { opacity: 1; translate: 0 0; filter: blur(0); }
+    .motion .name .wd { display: inline-block; opacity: 0; translate: 0 .35em; filter: blur(10px); transition: opacity 1s var(--ease), translate 1.1s var(--ease), filter 1s var(--ease); transition-delay: var(--d); }
+    .motion.ready .name .wd { opacity: 1; translate: 0 0; filter: blur(0); }
+
+    /* ==================================================================
+       NAV
+       ================================================================== */
+    .nav-wrap { position: fixed; top: 14px; left: 0; right: 0; z-index: 100; display: flex; justify-content: center; padding: 0 var(--pad); pointer-events: none; transition: translate .6s var(--ease); }
+    .nav-wrap.hide { translate: 0 -120%; }
+    .nav { pointer-events: auto; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; width: 100%; max-width: 860px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px 6px 8px; border-radius: 999px; font-weight: 650; font-size: 13.5px; letter-spacing: -.01em; white-space: nowrap; }
+    .brand-mark { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-family: var(--mono); font-size: 11px; font-weight: 500; }
+    .links { position: relative; display: flex; align-items: center; gap: 2px; margin-left: auto; }
+    .links a { position: relative; z-index: 1; padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--muted); transition: color .3s ease; }
+    .links a:hover, .links a.active { color: var(--text); }
+    .ind { position: absolute; z-index: 0; top: 0; left: 0; height: 100%; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--glass-brd); opacity: 0; transition: transform .55s var(--ease), width .55s var(--ease), opacity .3s; }
+    .icon-btn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--muted); transition: color .3s, background .3s; flex: none; }
+    .icon-btn:hover { color: var(--text); background: var(--glass-2); }
+    .icon-btn svg { transition: transform .6s var(--ease); }
+    #theme:hover svg { transform: rotate(30deg); }
+    [data-theme="dark"] .i-moon, [data-theme="light"] .i-sun { display: none; }
+    .nav-cta { flex: none; }
+    .menu-btn { display: none; }
+    .sheet {
+      position: fixed; top: 70px; left: var(--pad); right: var(--pad); z-index: 99; padding: 10px; border-radius: var(--r-lg);
+      opacity: 0; translate: 0 -10px; scale: .98; pointer-events: none; transition: opacity .35s ease, translate .5s var(--ease), scale .5s var(--ease);
     }
+    .sheet.open { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
+    .sheet a { display: flex; justify-content: space-between; padding: 13px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; }
+    .sheet a:hover { background: var(--glass-2); }
+    .sheet a span { font-family: var(--mono); font-size: 12px; color: var(--faint); }
 
-    /* Buttons */
+    /* ==================================================================
+       BUTTONS
+       ================================================================== */
     .btn {
-      position: relative; isolation: isolate; overflow: hidden;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 14px 26px; border-radius: 999px;
-      font-family: var(--mono); font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-decoration: none;
-      border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent);
-      --sweep: var(--text);
-      transition: color .35s ease, border-color .35s ease;
+      position: relative; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap;
+      transition: background .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease, transform .45s var(--ease);
     }
-    .btn::before {
-      content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-      background: var(--sweep); transform: translateY(101%);
-      transition: transform .55s var(--ease);
-    }
-    .btn:hover::before, .btn:focus-visible::before { transform: none; }
-    .btn:hover, .btn:focus-visible { color: var(--bg); border-color: var(--text); }
-    .btn.ghost { background: transparent; color: var(--text); border-color: var(--line2); --sweep: var(--accent); }
-    .btn.ghost:hover, .btn.ghost:focus-visible { color: var(--on-accent); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 26px -10px var(--accent); }
+    .btn-primary:hover { background: var(--text); color: var(--bg); box-shadow: 0 10px 30px -12px var(--text); }
+    .btn-glass { background: var(--glass); border: 1px solid var(--glass-brd); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .btn-glass:hover { background: var(--glass-2); border-color: var(--glass-hi); }
+    .btn .arr { transition: transform .45s var(--ease); display: inline-block; }
+    .btn:hover .arr { transform: translateX(3px); }
+    .btn:hover .arr.ne { transform: translate(2px, -2px); }
+    .btn-sm { height: 34px; padding: 0 13px; font-size: 12.5px; }
 
-    /* ==========================================================================
-       6. HERO
-       ========================================================================== */
-    .hero { min-height: 100vh; min-height: 100svh; display: flex; padding: 0; overflow: clip; }
-    #scopeCanvas {
-      position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-      mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-    }
-    .hero-inner {
-      position: relative; z-index: 2; width: 100%;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 36px;
-      padding-top: 118px; padding-bottom: 36px;
-    }
-    .hero-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .hero-badge, .cap {
-      font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 8px 16px; border: 1px solid var(--line2); border-radius: 999px; color: var(--text);
-    }
-    .hero-top-r { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .cap { display: inline-flex; align-items: center; gap: 8px; }
-    .cap i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .cap .ch1 { background: var(--accent); }
-    .cap .ch2 { background: var(--text); opacity: .5; margin-left: 4px; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .08em;
-      color: var(--accent-ink); background: var(--accent-soft); padding: 7px 14px; border-radius: 999px;
-    }
+    /* ==================================================================
+       HERO
+       ================================================================== */
+    .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 110px 0 60px; overflow: clip; }
+    .hero-in { position: relative; z-index: 1; }
+    .hero-in { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .now { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 500; color: var(--text); padding-bottom: 2px; border-bottom: 1px solid transparent; transition: border-color .3s; }
+    .now:hover { border-bottom-color: var(--accent); }
+    .now .at { color: var(--muted); font-weight: 400; }
+    .now .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: ping 2.4s infinite; }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,107,26,.55); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+    .name { margin-top: 22px; font-size: clamp(2.35rem, 6vw, 3.6rem); font-weight: 600; font-stretch: 92%; line-height: 1.02; letter-spacing: -.035em; }
+    .desig { margin-top: 10px; font-size: clamp(1.3rem, 2.6vw, 1.8rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--accent); }
+    .lead { margin-top: 18px; max-width: 560px; color: var(--muted); font-size: 15.5px; }
+    .cta { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
-    .name {
-      font-family: var(--serif); font-weight: 400;
-      font-size: clamp(3rem, 8.2vw, 7.6rem);
-      line-height: .92; letter-spacing: -.03em; margin: auto 0;
-    }
-    .name .line { display: block; overflow: hidden; padding: .06em .1em .14em 0; margin: -.06em 0 -.14em; }
-    .name .line-in { display: block; will-change: transform; }
-    .name .l2 .line-in { padding-left: clamp(0px, 11vw, 190px); font-style: italic; color: var(--accent); }
+    .stats { margin-top: 64px; width: 100%; max-width: 820px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; }
+    .stat { padding: 16px 18px; text-align: left; border-radius: 16px; transition: background .4s ease; }
+    .stat:hover { background: var(--glass-2); }
+    .stat + .stat { box-shadow: -1px 0 0 var(--line); }
+    .stat-l { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--muted); }
+    .stat-v { margin-top: 6px; display: flex; align-items: baseline; gap: 5px; font-size: 22px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .stat-v small { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+    .tools { margin-top: 18px; font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+    .scroll-hint { margin-top: 34px; width: 22px; height: 34px; border-radius: 12px; border: 1.5px solid var(--glass-hi); position: relative; }
+    .scroll-hint::after { content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--muted); animation: wheel 1.8s var(--ease) infinite; }
+    @keyframes wheel { 0% { opacity: 0; translate: 0 -2px; } 30% { opacity: 1; } 100% { opacity: 0; translate: 0 10px; } }
 
-    .hero-bottom { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: end; }
-    .role {
-      display: flex; align-items: center; gap: 14px;
-      font-family: var(--mono); font-size: .86rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink);
-    }
-    .role::before { content: ""; width: 38px; height: 1px; background: var(--accent); }
-    .lead { max-width: 560px; color: var(--muted); font-size: clamp(1rem, 1.25vw, 1.18rem); line-height: 1.7; margin: 18px 0 28px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    /* ==================================================================
+       SECTION HEADER
+       ================================================================== */
+    .sh { margin-bottom: 36px; display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+    .h2 { margin-top: 10px; font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+    .h2 .soft { color: var(--faint); }
+    .sub { margin-top: 10px; max-width: 520px; color: var(--muted); }
 
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-    .stat {
-      padding: 18px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      background: var(--bg-glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    }
-    .stat-l { display: block; font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    .stat-v { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.7rem); line-height: 1; }
-    .stat-v em { font-style: normal; color: var(--accent-ink); font-size: .7em; }
-    .stat-v small { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .02em; }
-    .stat-v b { font-weight: 400; font-variant-numeric: tabular-nums; }
+    /* ==================================================================
+       EXPERIENCE
+       ================================================================== */
+    .exp-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .role { padding: 26px; position: sticky; top: 90px; overflow: hidden; }
+    .role::before { /* subtle accent wash */ }
+    .role-co { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--glass-2); border: 1px solid var(--glass-brd); font-weight: 700; font-size: 16px; }
+    .role-co b { display: block; font-size: 15px; font-weight: 650; }
+    .role-co span { font-size: 12.5px; color: var(--muted); }
+    .role h3 { margin-top: 22px; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
+    .role h3 em { font-style: normal; color: var(--accent); white-space: nowrap; }
+    .meta { margin-top: 18px; display: grid; gap: 8px; }
+    .meta div { display: flex; justify-content: space-between; font-size: 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .meta div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .meta dt { color: var(--muted); }
+    .meta dd { font-weight: 550; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 600; }
+    
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
-    .hero-meta {
-      display: flex; justify-content: space-between; align-items: center; gap: 24px;
-      border-top: 1px solid var(--line); padding-top: 18px;
-      font-family: var(--mono); font-size: .74rem; color: var(--muted); line-height: 1.6;
-    }
-    .scroll-cue { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; letter-spacing: .1em; text-transform: uppercase; }
-    .scroll-cue i { position: relative; width: 1px; height: 42px; background: var(--line2); overflow: hidden; }
-    .scroll-cue i::after { content: ""; position: absolute; left: 0; top: -50%; width: 100%; height: 50%; background: var(--accent); animation: cue 1.8s infinite var(--ease); }
-    @keyframes cue { to { top: 110%; } }
+    .tasks { display: grid; gap: 10px; }
+    .tasks-h { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 2px 0 12px; }
+    .task { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 18px 20px; border-radius: var(--r-md); transition: transform .5s var(--ease); }
+    .task:hover { transform: translateX(4px); }
+    .task .n { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: var(--accent); background: var(--accent-soft); }
+    .task p { font-size: 15px; color: var(--text); padding-top: 4px; }
 
-    /* ==========================================================================
-       7. MARQUEE
-       ========================================================================== */
-    .marquee-sec { padding: clamp(40px, 7vh, 80px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
-    .marquee { overflow: hidden; }
-    .marq-track { display: flex; width: max-content; will-change: transform; }
-    .marq-group { display: flex; align-items: center; flex-shrink: 0; }
-    .marq-group span {
-      font-family: var(--serif); font-size: clamp(3rem, 8vw, 7.5rem); line-height: 1.1; letter-spacing: -.02em;
-      white-space: nowrap; padding: 0 .2em;
-    }
-    .marq-group i { font-style: normal; color: var(--accent); font-size: clamp(1.4rem, 3vw, 2.6rem); }
-    .marq-2 .marq-group span { color: transparent; -webkit-text-stroke: 1px var(--line2); font-style: italic; }
-    .marq-2 { margin-top: 6px; }
-
-    /* ==========================================================================
-       8. EXPERIENCE
-       ========================================================================== */
-    .exp-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
-    .exp-sticky { position: sticky; top: 120px; }
-    .job-meta { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
-    .job-meta h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.7vw, 2.4rem); line-height: 1.12; text-wrap: balance; }
-    .job-meta .org { font-family: var(--mono); font-size: .86rem; color: var(--accent-ink); font-weight: 600; margin: 12px 0 18px; }
-
-    .exp-list-wrap { position: relative; padding-left: 44px; }
-    .exp-rail { position: absolute; left: 0; top: 10px; bottom: 10px; width: 1px; background: var(--line); }
-    .exp-rail i { display: block; width: 100%; height: 100%; background: var(--accent); transform: scaleY(0); transform-origin: top; box-shadow: 0 0 12px var(--accent); }
-    .exp-item {
-      position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 6px;
-      padding: 36px 0; border-bottom: 1px solid var(--line);
-    }
-    .exp-item:first-child { padding-top: 6px; }
-    .exp-item::before {
-      content: ""; position: absolute; left: -48px; top: 44px; width: 9px; height: 9px; border-radius: 50%;
-      background: var(--bg); border: 2px solid var(--accent);
-    }
-    .exp-item:first-child::before { top: 14px; }
-    .exp-item .idx { font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--accent-ink); padding-top: .35em; }
-    .exp-item p { font-size: clamp(1.05rem, 1.55vw, 1.34rem); line-height: 1.58; color: var(--text); letter-spacing: -.005em; }
-
-    /* ==========================================================================
-       9. PROJECTS (pinned horizontal gallery on desktop, stacked grid otherwise)
-       ========================================================================== */
-    #projects { padding: clamp(90px, 14vh, 160px) 0; }
-    .h-pin { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); position: relative; }
-    .h-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
-    .h-intro { grid-column: 1 / -1; margin-bottom: 24px; }
-    .h-hud { display: none; }
-
-    .hscroll #projects { padding: 0; }
-    .hscroll .h-pin {
-      max-width: none; padding: 0; height: 100vh; height: 100svh;
-      display: flex; align-items: center; overflow: hidden;
-    }
-    .hscroll .h-track {
-      display: flex; width: max-content; flex: none; align-items: stretch; gap: 28px;
-      padding: 70px var(--gutter) 90px; will-change: transform;
-    }
-    .hscroll .h-intro { flex: 0 0 auto; width: min(640px, 62vw); margin: 0; padding-right: 3vw; display: flex; flex-direction: column; justify-content: center; }
-    .hscroll .h-intro .sec { font-size: clamp(4rem, 9.5vw, 9rem); }
-    .hscroll .h-hud {
-      display: flex; align-items: center; gap: 24px;
-      position: absolute; left: var(--gutter); right: var(--gutter); bottom: 30px;
-      font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
-    }
-    .h-hud b { color: var(--text); font-weight: 600; }
-    .h-bar { flex: 1; height: 1px; background: var(--line2); }
-    .h-bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-
-    .card {
-      position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 28px;
-      padding: 28px; overflow: hidden;
-      transition: border-color .4s ease, background .4s ease, transform .5s var(--ease);
-    }
-    .hscroll .card { flex: 0 0 auto; width: clamp(440px, 33vw, 560px); }
-    .card::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s ease;
-      background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 50%);
-    }
-    .card::after {
-      content: attr(data-num); position: absolute; right: 22px; top: 8px; pointer-events: none;
-      font-family: var(--serif); font-size: 7.5rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--line2);
-    }
-    .card:hover { border-color: var(--accent); background: var(--surface2); }
-    .card:hover::before { opacity: 1; }
-    .card-body { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; }
-
-    .eyebrow { font-family: var(--mono); font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+    /* ==================================================================
+       PROJECTS
+       ================================================================== */
+    .filters { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; position: relative; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filters button { position: relative; z-index: 1; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 550; color: var(--muted); white-space: nowrap; transition: color .3s; }
+    .filters button[aria-pressed="true"] { color: var(--on-accent); }
+    .filters .ind { background: var(--accent); border: 0; opacity: 1; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; padding: 14px; border-radius: var(--r-lg); transition: transform .6s var(--ease), border-color .4s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--glass-hi); box-shadow: var(--shadow), 0 24px 50px -30px var(--accent); }
+    .card.hidden { display: none; }
     .art {
-      position: relative; margin: 20px 0 22px; aspect-ratio: 2 / 1; border-radius: 18px;
-      border: 1px solid var(--line); background-color: var(--bg);
-      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 20px 20px; color: var(--accent); overflow: hidden;
+      position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line);
+      background: var(--bg);
     }
-    .art svg { position: absolute; inset: 0; width: 100%; height: 100%; padding: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .art::before { content: ""; position: absolute; inset: 0; opacity: .7;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 16px 16px; }
+    .art svg { position: absolute; inset: 0; width: 100%; height: 100%; padding: 14px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .8s var(--ease); }
+    .card:hover .art svg { transform: scale(1.05); }
     .art .dim { stroke: var(--muted); opacity: .55; stroke-width: 1.2; }
-    .art circle { fill: currentColor; stroke: none; }
+    .art circle { fill: var(--text); stroke: none; }
+    .motion .art path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease); transition-delay: calc(var(--k, 0) * 45ms + 200ms); }
+    .motion .card.in .art path { stroke-dashoffset: 0; }
+    .art .num { position: absolute; right: 10px; top: 8px; font-family: var(--mono); font-size: 11px; color: var(--faint); }
+    .card-b { display: flex; flex-direction: column; flex: 1; padding: 16px 6px 4px; }
+    .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--accent); }
+    .card h3 { margin-top: 6px; font-size: 16.5px; font-weight: 650; line-height: 1.3; letter-spacing: -.02em; }
+    .card p { margin-top: 8px; color: var(--muted); font-size: 13.5px; line-height: 1.6; flex: 1; }
+    .card-f { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .metric { display: flex; flex-direction: column; line-height: 1.3; }
+    .metric b { font-size: 15px; font-weight: 700; letter-spacing: -.02em; }
+    .metric span { font-size: 11.5px; color: var(--muted); }
+    .gh { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--glass-brd); background: var(--glass); flex: none; transition: background .35s, color .35s, border-color .35s, transform .5s var(--ease); }
+    .gh:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: rotate(-45deg); }
+    .card.feat { grid-column: span 2; flex-direction: row; gap: 18px; }
+    .card.feat .art { flex: 1.15; aspect-ratio: auto; min-height: 230px; }
+    .card.feat .card-b { flex: 1; padding: 10px 8px 6px; }
+    .card.feat h3 { font-size: 20px; }
+    .card.feat p { font-size: 14px; }
 
-    .card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2vw, 1.95rem); line-height: 1.1; letter-spacing: -.01em; margin-bottom: 12px; text-wrap: balance; transition: color .3s; }
-    .card:hover h3 { color: var(--accent-ink); }
-    .card-sum { color: var(--muted); font-size: .95rem; line-height: 1.62; margin-bottom: 22px; flex: 1; }
-    .card-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
-    .card-metric { font-family: var(--mono); font-size: .78rem; color: var(--muted); padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; }
-    .card-metric strong { color: var(--accent-ink); font-weight: 700; }
-    .more {
-      font-family: var(--mono); font-size: .78rem; font-weight: 600; letter-spacing: .03em;
-      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line2); color: var(--text);
-      transition: background .3s ease, color .3s ease, border-color .3s ease;
-    }
-    .more:hover, .more:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    /* ==================================================================
+       SKILLS
+       ================================================================== */
+    .skills { display: grid; grid-template-columns: 280px minmax(0, 1fr); padding: 8px; gap: 8px; }
+    .tabs { display: flex; flex-direction: column; gap: 2px; position: relative; }
+    .tabs button { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; text-align: left; font-size: 14px; font-weight: 550; color: var(--muted); transition: color .3s; }
+    .tabs button span { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+    .tabs button[aria-selected="true"] { color: var(--text); }
+    .tabs button[aria-selected="true"] span { color: var(--accent); }
+    .tabs .ind { opacity: 1; border-radius: 14px; width: 100%; }
+    .panels { position: relative; padding: 22px 24px; border-radius: 16px; background: var(--glass); border: 1px solid var(--line); min-height: 220px; }
+    .panel { display: none; }
+    .panel.on { display: block; animation: pIn .6s var(--ease); }
+    @keyframes pIn { from { opacity: 0; translate: 0 8px; filter: blur(4px); } }
+    .panel h3 { font-size: 20px; font-weight: 700; letter-spacing: -.03em; }
+    .panel p { color: var(--muted); margin-top: 4px; }
+    .chips { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips span { padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 500; background: var(--glass-2); border: 1px solid var(--glass-brd); transition: border-color .3s, color .3s, transform .4s var(--ease); }
+    .chips span:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .panel.on .chips span { animation: pIn .6s var(--ease) backwards; animation-delay: calc(var(--i) * 40ms + 80ms); }
 
-    @media (max-height: 780px) {
-      .hscroll .card { padding: 22px; }
-      .hscroll .art { margin: 14px 0 16px; aspect-ratio: 2.5 / 1; }
-      .hscroll .card h3 { font-size: 1.45rem; }
-      .hscroll .card-sum { font-size: .9rem; margin-bottom: 16px; }
-      .hscroll .h-track { padding-top: 56px; padding-bottom: 76px; }
-    }
+    /* ==================================================================
+       EDUCATION
+       ================================================================== */
+    .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ed { padding: 24px; }
+    .ed-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .yr { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--glass-brd); }
+    .ed-ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .ed h3 { margin-top: 20px; font-size: 17px; font-weight: 650; line-height: 1.35; letter-spacing: -.02em; }
+    .ed p { margin-top: 4px; color: var(--muted); font-size: 13.5px; }
+    .gpa { margin-top: 22px; }
+    .gpa-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .gpa-row span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .gpa-row b { font-size: 22px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .gpa-row b small { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .bar { margin-top: 10px; height: 6px; border-radius: 6px; background: var(--glass-2); border: 1px solid var(--line); overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); width: var(--w); transition: width 1.6s var(--ease) .2s; }
+    .motion .ed:not(.in) .bar i { width: 0; }
 
-    /* ==========================================================================
-       10. SKILLS
-       ========================================================================== */
-    .skills-sec { background: var(--bg2); border-radius: clamp(28px, 4vw, 56px); overflow: clip; }
-    .bg-word {
-      position: absolute; top: 4%; left: 0; z-index: 0; pointer-events: none; user-select: none;
-      font-family: var(--serif); font-style: italic; font-size: clamp(10rem, 30vw, 28rem); line-height: .8; white-space: nowrap;
-      color: transparent; -webkit-text-stroke: 1px var(--line);
-    }
-    .skills-sec .wrap { position: relative; z-index: 1; }
-    .skills-list { border-top: 1px solid var(--line); }
-    .skill-row {
-      position: relative; isolation: isolate;
-      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px);
-      padding: 44px 0; border-bottom: 1px solid var(--line);
-    }
-    .skill-row::before {
-      content: ""; position: absolute; inset: 0 calc(var(--gutter) * -0.5); z-index: -1; border-radius: 18px;
-      background: var(--accent-soft); transform: scaleY(0); transform-origin: bottom;
-      transition: transform .55s var(--ease);
-    }
-    .skill-row:hover::before { transform: scaleY(1); }
-    .skill-row h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.015em; transition: transform .5s var(--ease), color .3s; }
-    .skill-row:hover h3 { transform: translateX(14px); color: var(--accent-ink); }
-    .skill-row p { margin-top: 10px; color: var(--muted); font-size: .98rem; }
-    .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; align-content: center; }
-    .skill-row:hover .chip { border-color: var(--accent); }
+    /* ==================================================================
+       CONTACT + FOOTER
+       ================================================================== */
+    .contact { padding: clamp(40px, 6vw, 64px) clamp(22px, 5vw, 56px); text-align: center; overflow: hidden; }
+    .contact::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+      background: radial-gradient(60% 80% at 50% 0%, var(--accent-soft), transparent 70%); }
+    .contact .h2 { margin-top: 12px; }
+    .contact .sub { margin: 10px auto 0; }
+    .mailbox { margin: 28px auto 0; display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 18px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--glass-brd); max-width: 100%; }
+    .mailbox a { font-family: var(--mono); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mailbox a:hover { color: var(--accent); }
+    .copy { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 12.5px; font-weight: 600; flex: none; transition: background .3s, color .3s; }
+    .copy:hover { background: var(--accent); color: var(--on-accent); }
+    .contact .cta { margin-top: 18px; }
+    footer { padding: 34px 0 40px; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; color: var(--muted); }
+    .foot .mono { font-size: 11.5px; }
+    .foot a:hover { color: var(--text); }
 
-    /* ==========================================================================
-       11. EDUCATION (sticky stacking cards)
-       ========================================================================== */
-    .edu-stack { position: relative; padding-bottom: 20px; }
-    .edu-card {
-      position: sticky; top: calc(100px + var(--i) * 34px); margin-bottom: 36px;
-      display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end;
-      min-height: 340px; padding: clamp(28px, 4vw, 52px);
-      background: var(--surface); border: 1px solid var(--line2); border-radius: 32px;
-      transform-origin: top center; will-change: transform;
-    }
-    .edu-card:nth-child(2) { background: var(--surface2); }
-    .edu-card .chip { color: var(--accent-ink); border-color: var(--accent); margin-bottom: 26px; }
-    .edu-card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.8vw, 3.4rem); line-height: 1.05; letter-spacing: -.015em; text-wrap: balance; }
-    .edu-card .org { margin-top: 16px; color: var(--muted); font-size: 1.02rem; }
-    .grade { text-align: right; }
-    .g-l { display: block; font-family: var(--mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-    .g-v { display: flex; align-items: baseline; justify-content: flex-end; gap: 10px; margin-top: 6px; }
-    .g-v b { font-family: var(--serif); font-weight: 400; font-size: clamp(4.4rem, 11vw, 9.4rem); line-height: .9; letter-spacing: -.04em; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
-    .g-v span { font-family: var(--mono); font-size: .95rem; color: var(--muted); }
+    .toast { position: fixed; left: 50%; bottom: 24px; z-index: 200; translate: -50% 20px; opacity: 0; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 550; pointer-events: none; transition: opacity .35s ease, translate .5s var(--ease); }
+    .toast.on { opacity: 1; translate: -50% 0; }
 
-    /* ==========================================================================
-       12. FOOTER
-       ========================================================================== */
-    .site-footer { padding: clamp(90px, 14vh, 150px) 0 0; border-top: 1px solid var(--line); overflow: hidden; }
-    .mail {
-      display: inline-block; margin: 26px 0 44px;
-      font-family: var(--serif); font-size: clamp(2.1rem, 8.2vw, 8rem); line-height: 1; letter-spacing: -.03em;
-      color: var(--text); text-decoration: none; transition: color .3s;
-    }
-    .mail:hover { color: var(--accent-ink); }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .foot-bottom {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
-      margin-top: 56px; padding: 22px 0; border-top: 1px solid var(--line);
-      font-family: var(--mono); font-size: .78rem; color: var(--muted);
-    }
-    .foot-bottom a { text-decoration: none; transition: color .2s; }
-    .foot-bottom a:hover { color: var(--accent-ink); }
-    .foot-giant {
-      font-family: var(--serif); font-size: 12vw; line-height: .85; text-align: center; white-space: nowrap;
-      color: transparent; -webkit-text-stroke: 1px var(--line2); user-select: none; pointer-events: none;
-      margin-top: 10px; padding-bottom: 1vw;
-    }
+    .totop { position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; opacity: 0; scale: .8; pointer-events: none; transition: opacity .4s ease, scale .5s var(--ease); }
+    .totop.on { opacity: 1; scale: 1; pointer-events: auto; }
+    .totop svg.ring { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); rotate: -90deg; }
+    .totop .ring circle { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+    .totop:hover { background: var(--glass-2); }
 
-    /* ==========================================================================
-       13. RESPONSIVE
-       ========================================================================== */
-    @media (max-width: 1080px) {
-      .nav a { padding: 8px 10px; }
-    }
-
-    @media (max-width: 900px) {
-      .hero-bottom { grid-template-columns: 1fr; }
+    /* ==================================================================
+       RESPONSIVE
+       ================================================================== */
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      .card.feat { grid-column: 1 / -1; }
       .exp-grid { grid-template-columns: 1fr; }
-      .exp-sticky { position: static; }
-      .skill-row { grid-template-columns: 1fr; }
-      .edu-card { grid-template-columns: 1fr; min-height: 0; align-items: start; position: relative; top: auto; }
-      .grade { text-align: left; }
-      .g-v { justify-content: flex-start; }
-      .name .l2 .line-in { padding-left: 5vw; }
-      .hero-meta { flex-direction: column; align-items: flex-start; }
-      .scroll-cue { display: none; }
+      .role { position: relative; top: auto; }
+      .skills { grid-template-columns: 1fr; }
+      .tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tabs button { white-space: nowrap; padding: 10px 14px; }
+      .tabs .ind { width: auto; }
     }
-
-    @media (max-width: 820px) {
-      .nav { display: none; }
-      .menu-btn { display: inline-flex; }
-      .hero-top { display: none; }
-    }
-
-    @media (max-width: 560px) {
+    @media (max-width: 760px) {
+      .links, .nav-cta { display: none; }
+      .menu-btn { display: grid; }
+      .nav { justify-content: space-between; }
+      #theme { margin-left: auto; }
       .stats { grid-template-columns: 1fr 1fr; }
-      .stat { padding: 14px; }
-      .card { padding: 22px; }
-      .card::after { font-size: 5.5rem; }
-      .exp-list-wrap { padding-left: 30px; }
-      .exp-item { grid-template-columns: 1fr; }
-      .exp-item::before { left: -34px; }
-      .hero-top-r { gap: 10px; }
+      .stat:nth-child(3) { box-shadow: none; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); border-radius: 0 0 16px 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .card.feat { flex-direction: column; }
+      .card.feat .art { min-height: 0; aspect-ratio: 16 / 9; }
+      .card.feat .card-b { padding: 16px 6px 4px; }
+      .card.feat h3 { font-size: 16.5px; }
+      .edu { grid-template-columns: 1fr; }
+      .horizon .arc { top: 76%; width: 300vw; height: 300vw; }
+      .horizon .flare { width: 120vw; }
+      .now { font-size: 12.5px; flex-wrap: wrap; justify-content: center; }
+      .task { padding: 16px; grid-template-columns: 1fr; gap: 10px; }
     }
+    /* ---- Comfortable tap targets everywhere ---- */
+    .now { padding: 8px 0; }
+    .mailbox a { padding: 10px 0; }
+    .foot a { padding: 10px 0; }
 
+    /* ---- Phone refinements ---- */
+    @media (max-width: 760px) {
+      section { padding: 56px 0; }
+      .hero { padding: 96px 0 40px; }
+      .sh { margin-bottom: 24px; }
+      .now { padding: 8px 0; }
+      .stat-l, .tag, .tasks-h, .yr, .metric span, .tools, .foot .mono, .art .num, .tabs button span { font-size: 12px; }
+      .stat-v small { font-size: 11.5px; }
+      .filters, .tabs { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); scroll-snap-type: x proximity; }
+      .filters button, .tabs button { scroll-snap-align: start; min-height: 40px; }
+      .filters { width: 100%; }
+      .panels { padding: 18px 16px; min-height: 0; }
+      .chips { gap: 6px; margin-top: 16px; }
+      .chips span { font-size: 12.5px; padding: 7px 11px; }
+      .role { padding: 20px; }
+      .ed { padding: 20px; }
+      .card { padding: 12px; }
+      .mailbox { padding: 4px 4px 4px 14px; }
+      .mailbox a { font-size: 13px; padding: 10px 0; }
+      .copy { height: 38px; }
+      .contact .cta .btn { flex: 1 1 auto; justify-content: center; }
+      .foot { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .foot a { padding: 10px 0; }
+      .totop { right: 14px; bottom: 14px; width: 42px; height: 42px; }
+      .stats { margin-top: 44px; }
+      .scroll-hint { display: none; }
+    }
+    @media (max-width: 420px) {
+      .now { flex-direction: column; gap: 2px; text-align: center; }
+      .now .dot { display: none; }
+      .now::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-bottom: 6px; }
+      .btn { height: 44px; }
+      .cta .btn { flex: 1 1 calc(50% - 5px); justify-content: center; }
+      .name { font-size: 2.3rem; }
+    }
+    /* Phones in landscape: don't force a full-height hero */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .hero { min-height: 0; padding: 90px 0 40px; }
+      .scroll-hint { display: none; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .exp-rail i { transform: none; }
-      .progress { display: none; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
     }
   </style>
-  <noscript><style>.exp-rail i { transform: none; } .mobile-nav { display: none; }</style></noscript>
 </head>
-<body id="top">
+<body>
+  <div class="dots" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
-  <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header" id="header">
-    <a class="brand" href="#about"><span class="dot"></span><span>Ahmed Lutfe Inam</span></a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
+  <!-- NAV -->
+  <header class="nav-wrap" id="navWrap">
+    <nav class="nav glass" aria-label="Main">
+      <a class="brand" href="#about"><span class="brand-mark">AI</span>Ahmed Lutfe Inam</a>
+      <div class="links" id="links">
+        <span class="ind" id="navInd" aria-hidden="true"></span>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </div>
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle light or dark theme">
+        <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a class="btn btn-glass btn-sm nav-cta" href="#contact">Contact</a>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
     </nav>
-    <div class="bar-actions">
-      <button id="theme" class="icon-btn" aria-label="Toggle light or dark theme" title="Toggle light/dark mode">
-        <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
-        </svg>
-        <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-        </svg>
-      </button>
-      <button id="menu" class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mnav">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 8h16M4 16h16"/>
-        </svg>
-      </button>
-    </div>
   </header>
-
-  <nav class="mobile-nav" id="mnav" aria-label="Mobile" aria-hidden="true">
-    <a href="#about"><small>01</small>About</a>
-    <a href="#experience"><small>02</small>Experience</a>
-    <a href="#projects"><small>03</small>Projects</a>
-    <a href="#skills"><small>04</small>Skills</a>
-    <a href="#education"><small>05</small>Education</a>
-  </nav>
+  <div class="sheet glass" id="sheet">
+    <a href="#about">About<span>01</span></a>
+    <a href="#experience">Experience<span>02</span></a>
+    <a href="#projects">Projects<span>03</span></a>
+    <a href="#skills">Skills<span>04</span></a>
+    <a href="#education">Education<span>05</span></a>
+    <a href="#contact">Contact<span>06</span></a>
+  </div>
 
   <main id="main">
-    <!-- ======================================================================
-         HERO
-         ====================================================================== -->
+    <!-- HERO -->
     <section id="about" class="hero">
-      <canvas id="scopeCanvas" aria-hidden="true"></canvas>
-      <div class="wrap hero-inner">
-        <div class="hero-top">
-          <div class="hero-badge" data-hero>GPDK 90 nm · TSMC 180 nm · CADENCE VIRTUOSO</div>
-          <div class="hero-top-r" data-hero>
-            <span class="cap"><i class="ch1"></i>CH1<i class="ch2"></i>CH2 · Spectre transient sim // CH1-CH2</span>
-            <span class="status-pill">● DRC / LVS CLEAN</span>
-          </div>
+      <div class="horizon" aria-hidden="true"><div class="flare" id="flare"></div><div class="arc"></div></div>
+      <div class="wrap hero-in">
+        <a class="now" href="#experience" data-h style="--d:100ms"><span class="dot"></span>Trainee Engineer | Memory Circuit Simulation <span class="at">at Ulkasemi</span></a>
+        <h1 class="name" id="name">Ahmed Lutfe Inam</h1>
+        <p class="desig" data-h style="--d:520ms">Analog &amp; Custom IC Design Engineer</p>
+        <p class="lead" data-h style="--d:640ms">IUT EEE graduate working on custom analog IC design, CMOS layout verification and Cadence Virtuoso automation. Seven documented projects, each with schematics, waveforms, layout screenshots and a stated scope.</p>
+        <div class="cta" data-h style="--d:760ms">
+          <a class="btn btn-primary mag" href="#projects">See the projects <span class="arr">→</span></a>
+          <a class="btn btn-glass mag" href="https://drive.google.com/file/d/1gw9jbd5is0-A3e2ENfgIUw5Nmh4mtkzG/view?usp=sharing" target="_blank" rel="noopener">View CV <span class="arr ne">↗</span></a>
+          <a class="btn btn-glass mag" href="mailto:inamlutfe@gmail.com">Email</a>
+          <a class="btn btn-glass mag" href="https://bd.linkedin.com/in/ahmedlutfeinam9" target="_blank" rel="noopener">LinkedIn <span class="arr ne">↗</span></a>
         </div>
-
-        <h1 class="name">
-          <span class="line l1"><span class="line-in">Ahmed Lutfe</span></span>
-          <span class="line l2"><span class="line-in">Inam</span></span>
-        </h1>
-
-        <div class="hero-bottom">
-          <div>
-            <p class="role" data-hero>Analog IC Design Engineer</p>
-            <p class="lead" data-hero>
-              IUT EEE graduate working on custom analog IC design, CMOS layout verification and Cadence Virtuoso automation. Seven documented projects, each with schematics, waveforms, layout screenshots and a stated scope.
-            </p>
-            <div class="btn-row" data-hero>
-              <a class="btn" href="#projects">See the projects ↓</a>
-              <a class="btn ghost" href="https://drive.google.com/file/d/1gw9jbd5is0-A3e2ENfgIUw5Nmh4mtkzG/view?usp=sharing" target="_blank" rel="noopener">View CV ↗</a>
-              <a class="btn ghost" href="mailto:inamlutfe@gmail.com">Email</a>
-              <a class="btn ghost" href="https://bd.linkedin.com/in/ahmedlutfeinam9" target="_blank" rel="noopener">LinkedIn ↗</a>
-            </div>
-          </div>
-
-          <div class="stats" data-hero aria-label="Key figures">
-            <div class="stat">
-              <span class="stat-l">Bandgap Drift</span>
-              <span class="stat-v"><em>≈</em><b data-count="14.2" data-dec="1">14.2</b><small>ppm/°C</small></span>
-            </div>
-            <div class="stat">
-              <span class="stat-l">Worst-Case Ron</span>
-              <span class="stat-v"><b data-count="24.51" data-dec="2">24.51</b><small>Ω</small></span>
-            </div>
-            <div class="stat">
-              <span class="stat-l">Classifier Power</span>
-              <span class="stat-v"><b data-count="105.4" data-dec="1">105.4</b><small>µW</small></span>
-            </div>
-            <div class="stat">
-              <span class="stat-l">Documented Cells</span>
-              <span class="stat-v"><b data-count="7" data-dec="0" data-pad="2">07</b><small>Verified</small></span>
-            </div>
-          </div>
+        <div class="stats glass" data-h style="--d:900ms" aria-label="Key figures">
+          <div class="stat"><div class="stat-l">Bandgap drift</div><div class="stat-v">≈ <b data-count="14.2" data-dec="1">14.2</b><small>ppm/°C</small></div></div>
+          <div class="stat"><div class="stat-l">Worst-case Ron</div><div class="stat-v"><b data-count="24.51" data-dec="2">24.51</b><small>Ω</small></div></div>
+          <div class="stat"><div class="stat-l">Classifier power</div><div class="stat-v"><b data-count="105.4" data-dec="1">105.4</b><small>µW</small></div></div>
+          <div class="stat"><div class="stat-l">Documented cells</div><div class="stat-v"><b data-count="7" data-dec="0" data-pad="2">07</b><small>verified</small></div></div>
         </div>
-
-        <div class="hero-meta" data-hero>
-          <p>Tools: Cadence Virtuoso, Spectre, Assura · LTspice · Processes: GPDK 90 nm, TSMC 180 nm models</p>
-          <span class="scroll-cue" aria-hidden="true">Scroll <i></i></span>
-        </div>
+        <p class="tools" data-h style="--d:1000ms">Cadence Virtuoso · Spectre · Assura · LTspice — GPDK 90 nm · TSMC 180 nm models</p>
+        <span class="scroll-hint" data-h style="--d:1100ms" aria-hidden="true"></span>
       </div>
     </section>
 
-    <!-- ======================================================================
-         MARQUEE
-         ====================================================================== -->
-    <div class="marquee-sec" aria-hidden="true">
-      <div class="marquee marq-1">
-        <div class="marq-track">
-          <div class="marq-group"><span>GPDK 90 nm</span><i>✦</i><span>TSMC 180 nm</span><i>✦</i><span>Cadence Virtuoso</span><i>✦</i><span>Spectre</span><i>✦</i><span>Assura</span><i>✦</i><span>LTspice</span><i>✦</i></div>
-          <div class="marq-group"><span>GPDK 90 nm</span><i>✦</i><span>TSMC 180 nm</span><i>✦</i><span>Cadence Virtuoso</span><i>✦</i><span>Spectre</span><i>✦</i><span>Assura</span><i>✦</i><span>LTspice</span><i>✦</i></div>
-        </div>
-      </div>
-      <div class="marquee marq-2">
-        <div class="marq-track">
-          <div class="marq-group"><span>Bandgap references</span><i>✦</i><span>Transmission gates</span><i>✦</i><span>6T SRAM cell</span><i>✦</i><span>gm/Id sizing</span><i>✦</i><span>Custom IC layout</span><i>✦</i><span>DRC / LVS / RCX</span><i>✦</i></div>
-          <div class="marq-group"><span>Bandgap references</span><i>✦</i><span>Transmission gates</span><i>✦</i><span>6T SRAM cell</span><i>✦</i><span>gm/Id sizing</span><i>✦</i><span>Custom IC layout</span><i>✦</i><span>DRC / LVS / RCX</span><i>✦</i></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ======================================================================
-         EXPERIENCE
-         ====================================================================== -->
+    <!-- EXPERIENCE -->
     <section id="experience">
-      <div class="wrap exp-grid">
-        <div class="exp-side">
-          <div class="exp-sticky">
-            <span class="sec-kicker" data-reveal>01 // Industry Track</span>
-            <h2 class="sec" data-chars>Work Experience</h2>
-            <div class="job-meta" data-reveal>
-              <h3>Trainee Engineer | Analog IC Design</h3>
-              <p class="org">Ulkasemi · Department FTDS</p>
-              <span class="chip mono">10/2026 – Present · Bangladesh</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="exp-list-wrap">
-          <div class="exp-rail" aria-hidden="true"><i id="expFill"></i></div>
-          <ul class="exp-list">
-            <li class="exp-item"><span class="idx">01</span><p>Designed and verified a custom 88-transistor CMOS IC for a line-following robot by deriving and minimizing four motor-control Boolean equations using truth tables and Karnaugh maps.</p></li>
-            <li class="exp-item"><span class="idx">02</span><p>Characterized nanoscale MOS devices, analyzing NMOS/PMOS I-V curves, fan-out capabilities and propagation delay boundaries.</p></li>
-            <li class="exp-item"><span class="idx">03</span><p>Ran transient analyses on CMOS inverters to quantify propagation delay, static leakage current, duty cycle and operating frequency.</p></li>
-            <li class="exp-item"><span class="idx">04</span><p>Developed custom C shell scripts that automate macro-name extraction from complex design files.</p></li>
-            <li class="exp-item"><span class="idx">05</span><p>Managed netlist extraction and verification flows, exporting CDL netlists from Cadence Virtuoso schematics for testbench simulation.</p></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         PROJECTS
-         ====================================================================== -->
-    <section id="projects">
-      <div class="h-pin">
-        <div class="h-track">
-          <div class="h-intro">
-            <span class="sec-kicker" data-reveal>02 // Silicon Case Studies</span>
-            <h2 class="sec" data-chars>Projects</h2>
-            <p class="sec-sub" data-reveal>
-              Each project has its own page with the key numbers (and the conditions they were measured under), waveforms, layout evidence, and a plain statement of what was and was not verified.
-            </p>
-          </div>
-
-          <!-- 01 -->
-          <article class="card" data-num="01">
-            <div class="card-body">
-              <p class="eyebrow">01 · Analog IC Design</p>
-              <div class="art" aria-hidden="true">
-                <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet">
-                  <path pathLength="1" d="M20 81C60 81 60 45 100 45"/>
-                  <path pathLength="1" d="M20 81C60 81 60 117 100 117"/>
-                  <path pathLength="1" d="M100 45C140 45 140 27 180 27"/>
-                  <path pathLength="1" d="M100 45C140 45 140 63 180 63"/>
-                  <path pathLength="1" d="M100 117C140 117 140 99 180 99"/>
-                  <path pathLength="1" d="M100 117C140 117 140 135 180 135"/>
-                  <path pathLength="1" d="M180 27C220 27 220 18 260 18"/>
-                  <path pathLength="1" d="M180 27C220 27 220 36 260 36"/>
-                  <path pathLength="1" d="M180 63C220 63 220 54 260 54"/>
-                  <path pathLength="1" d="M180 63C220 63 220 72 260 72"/>
-                  <path pathLength="1" d="M180 99C220 99 220 90 260 90"/>
-                  <path pathLength="1" d="M180 99C220 99 220 108 260 108"/>
-                  <path pathLength="1" d="M180 135C220 135 220 126 260 126"/>
-                  <path pathLength="1" d="M180 135C220 135 220 144 260 144"/>
-                  <circle cx="20" cy="81" r="4.5"/>
-                  <circle cx="260" cy="18" r="3"/><circle cx="260" cy="36" r="3"/><circle cx="260" cy="54" r="3"/><circle cx="260" cy="72" r="3"/>
-                  <circle cx="260" cy="90" r="3"/><circle cx="260" cy="108" r="3"/><circle cx="260" cy="126" r="3"/><circle cx="260" cy="144" r="3"/>
-                </svg>
-              </div>
-              <h3>1:8 Analog Demultiplexer Using CMOS Transmission Gates</h3>
-              <p class="card-sum">Seven 1:2 transmission-gate cells in a three-stage binary tree, verified for routing, Ron, Cin, ton, bandwidth, charge injection and power.</p>
-              <div class="card-footer">
-                <span class="card-metric"><strong>24.51 Ω</strong> worst-case Ron, full 3-stage path</span>
-                <a class="more" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/1%20to%208%20Analog%20Demultiplexer" target="_blank" rel="noopener">View on GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 02 -->
-          <article class="card" data-num="02">
-            <div class="card-body">
-              <p class="eyebrow">02 · CMOS Memory Design</p>
-              <div class="art" aria-hidden="true">
-                <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet">
-                  <path class="dim" pathLength="1" d="M30 20V140"/>
-                  <path class="dim" pathLength="1" d="M290 20V140"/>
-                  <path class="dim" pathLength="1" d="M30 20H290"/>
-                  <path pathLength="1" d="M90 60V100L130 80Z"/>
-                  <path pathLength="1" d="M230 60V100L190 80Z"/>
-                  <path pathLength="1" d="M138 80V45H250V80H230"/>
-                  <path pathLength="1" d="M182 80V115H70V80H90"/>
-                  <path pathLength="1" d="M30 80H70"/>
-                  <path pathLength="1" d="M250 80H290"/>
-                  <circle cx="134" cy="80" r="4"/><circle cx="186" cy="80" r="4"/>
-                  <circle cx="70" cy="80" r="3"/><circle cx="250" cy="80" r="3"/>
-                </svg>
-              </div>
-              <h3>6T SRAM Cell: Design, Layout, DRC, LVS and RC Extraction</h3>
-              <p class="card-sum">Single-bit 6T SRAM cell from schematic and write/hold/read tests to a DRC-clean, LVS-matched custom layout with an extracted RC netlist.</p>
-              <div class="card-footer">
-                <span class="card-metric"><strong>0 errors</strong> DRC</span>
-                <a class="more" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/6T%20SRAM%20Cell%20Schematic%20DRC%20LVS%20PEX" target="_blank" rel="noopener">View on GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 03 -->
-          <article class="card" data-num="03">
-            <div class="card-body">
-              <p class="eyebrow">03 · Mixed-Signal VLSI</p>
-              <div class="art" aria-hidden="true">
-                <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet">
-                  <path pathLength="1" stroke-width="3.2" d="M20 30H90"/>
-                  <path pathLength="1" stroke-width="2.2" d="M20 80H90"/>
-                  <path pathLength="1" stroke-width="1.2" d="M20 130H90"/>
-                  <path pathLength="1" d="M90 30C130 30 130 80 170 80"/>
-                  <path pathLength="1" d="M90 80H170"/>
-                  <path pathLength="1" d="M90 130C130 130 130 80 170 80"/>
-                  <path pathLength="1" d="M182 54V106L232 80Z"/>
-                  <path pathLength="1" d="M232 80H262V50H300"/>
-                  <circle cx="170" cy="80" r="6"/>
-                </svg>
-              </div>
-              <h3>Low-Power CMOS Multi-Sensor Threshold Classifier</h3>
-              <p class="card-sum">Six-transistor weighted-threshold alarm circuit, carried through DC/transient simulation, layout, DRC, LVS and RCX.</p>
-              <div class="card-footer">
-                <span class="card-metric"><strong>105.4 µW</strong> average transient power</span>
-                <a class="more" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/Low-Power_CMOS_Multi-Sensor_Threshold_Classifier_LVS_DRC_RCX" target="_blank" rel="noopener">View on GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 04 -->
-          <article class="card" data-num="04">
-            <div class="card-body">
-              <p class="eyebrow">04 · Device Characterization</p>
-              <div class="art" aria-hidden="true">
-                <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet">
-                  <path class="dim" pathLength="1" d="M30 15V140H300"/>
-                  <path pathLength="1" d="M30 140C55 70 85 55 300 52"/>
-                  <path pathLength="1" d="M30 140C55 92 90 78 300 76"/>
-                  <path pathLength="1" d="M30 140C55 112 95 102 300 100"/>
-                </svg>
-              </div>
-              <h3>MOSFET Characterization and gm/Id Analysis</h3>
-              <p class="card-sum">NMOS and PMOS DC characterization on TSMC 180 nm BSIM3 models in LTspice: Id–Vgs, Id–Vds, gm, gm/Id and small-signal parameters.</p>
-              <div class="card-footer">
-                <span class="card-metric"><strong>≈ 4.0 mA/V</strong> NMOS gm</span>
-                <a class="more" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/MOSFET_Characterization_Suite" target="_blank" rel="noopener">View on GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 05 -->
-          <article class="card" data-num="05">
-            <div class="card-body">
-              <p class="eyebrow">05 · Analog Signal Processing</p>
-              <div class="art" aria-hidden="true">
-                <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet">
-                  <path class="dim" pathLength="1" d="M20 80H300"/>
-                  <path pathLength="1" d="M20 80C35 30 55 30 70 80S105 130 120 80S155 30 170 80S205 130 220 80S255 30 270 80S300 120 300 80"/>
-                  <path class="dim" pathLength="1" transform="translate(16 0)" d="M20 80C35 30 55 30 70 80S105 130 120 80S155 30 170 80S205 130 220 80S255 30 270 80S300 120 300 80"/>
-                </svg>
-              </div>
-              <h3>0–90° Voltage-Controlled All-Pass Phase Shifter</h3>
-              <p class="card-sum">First-order active all-pass stage whose phase is set by an NMOS acting as a voltage-controlled resistor.</p>
-              <div class="card-footer">
-                <span class="card-metric"><strong>1.18° → 90.66°</strong> phase at 10 kHz</span>
-                <a class="more" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/All_Pass_Phase_Shifter_Circuit" target="_blank" rel="noopener">View on GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 06 -->
-          <article class="card" data-num="06">
-            <div class="card-body">
-              <p class="eyebrow">06 · Analog IC Design</p>
-              <div class="art" aria-hidden="true">
-                <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet">
-                  <path class="dim" pathLength="1" d="M20 15V140H300"/>
-                  <path class="dim" pathLength="1" d="M20 30H300"/>
-                  <path class="dim" pathLength="1" d="M20 52H300"/>
-                  <path pathLength="1" d="M20 112C70 50 120 36 160 36S250 50 300 108"/>
-                </svg>
-              </div>
-              <h3>1.45 V Bandgap Reference Circuit</h3>
-              <p class="card-sum">PTAT/CTAT bandgap core tuned for minimum drift, followed by a ×1.24 gain stage to reach the 1.4–1.5 V target.</p>
-              <div class="card-footer">
-                <span class="card-metric"><strong>≈ 14.2 ppm/°C</strong> temperature coefficient</span>
-                <a class="more" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/Bandgap_Reference_Voltage_Circuit" target="_blank" rel="noopener">View on GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 07 -->
-          <article class="card" data-num="07">
-            <div class="card-body">
-              <p class="eyebrow">07 · Layout and Verification</p>
-              <div class="art" aria-hidden="true">
-                <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet">
-                  <path pathLength="1" d="M40 28H280V64H40Z"/>
-                  <path pathLength="1" d="M40 96H280V132H40Z"/>
-                  <path pathLength="1" d="M150 14V146H170V14Z"/>
-                  <path class="dim" pathLength="1" d="M64 40h12v12H64Z"/>
-                  <path class="dim" pathLength="1" d="M244 40h12v12H244Z"/>
-                  <path class="dim" pathLength="1" d="M64 108h12v12H64Z"/>
-                  <path class="dim" pathLength="1" d="M244 108h12v12H244Z"/>
-                  <path pathLength="1" d="M250 52V108"/>
-                </svg>
-              </div>
-              <h3>CMOS Inverter Full-Custom Layout</h3>
-              <p class="card-sum">Schematic-to-layout flow for a 1.0 V inverter in GPDK 90 nm, closed with zero DRC errors and a clean LVS match.</p>
-              <div class="card-footer">
-                <span class="card-metric"><strong>0 errors</strong> DRC</span>
-                <a class="more" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/CMOS_Inverter_Layout_Project_LVS_and_DRC" target="_blank" rel="noopener">View on GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="h-hud" aria-hidden="true">
-          <span>Case study <b id="hCount">01</b> / 07</span>
-          <div class="h-bar"><i id="hBar"></i></div>
-          <span>Scroll →</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SKILLS
-         ====================================================================== -->
-    <section id="skills" class="skills-sec">
-      <div class="bg-word" aria-hidden="true">EDA</div>
       <div class="wrap">
-        <div class="sec-header">
-          <span class="sec-kicker" data-reveal>03 // EDA &amp; Capabilities</span>
-          <h2 class="sec" data-chars>Skills</h2>
+        <div class="sh">
+          <div>
+            <span class="eyebrow" data-r>01 · Experience</span>
+            <h2 class="h2" data-r style="--d:60ms">Work experience</h2>
+          </div>
         </div>
-
-        <div class="skills-list">
-          <div class="skill-row">
-            <div>
-              <h3>Analog / mixed-signal design</h3>
-              <p>Transistor-level schematic design and bias tuning.</p>
+        <div class="exp-grid">
+          <article class="role glass spot" data-r>
+            <div class="role-co">
+              <span class="logo" aria-hidden="true">U</span>
+              <div><b>Ulkasemi</b><span>FTDS · Memory Team</span></div>
             </div>
-            <div class="skill-chips">
-              <span class="chip">Bandgap references</span>
-              <span class="chip">Transmission-gates</span>
-              <span class="chip">All-pass phase shifter</span>
-              <span class="chip">6T SRAM cell</span>
-              <span class="chip">Weighted threshold logic</span>
-              <span class="chip">gm/Id sizing</span>
-            </div>
-          </div>
-
-          <div class="skill-row">
-            <div>
-              <h3>Layout and verification</h3>
-              <p>Custom layout, physical verification, parasitic extraction.</p>
-            </div>
-            <div class="skill-chips">
-              <span class="chip">Custom IC layout</span>
-              <span class="chip">DRC / LVS</span>
-              <span class="chip">RCX / RC extraction</span>
-              <span class="chip">Assura</span>
-            </div>
-          </div>
-
-          <div class="skill-row">
-            <div>
-              <h3>Scripting and flows</h3>
-              <p>Design automation and netlist handling.</p>
-            </div>
-            <div class="skill-chips">
-              <span class="chip">C shell (csh)</span>
-              <span class="chip">CDL netlist export</span>
-              <span class="chip">Git / GitHub</span>
-            </div>
-          </div>
-
-          <div class="skill-row">
-            <div>
-              <h3>Simulation tools</h3>
-              <p>EDA and SPICE simulators.</p>
-            </div>
-            <div class="skill-chips">
-              <span class="chip">Cadence Virtuoso / Spectre</span>
-              <span class="chip">LTspice</span>
-              <span class="chip">PSpice</span>
-              <span class="chip">Proteus</span>
-            </div>
-          </div>
-
-          <div class="skill-row">
-            <div>
-              <h3>Also familiar with</h3>
-              <p>Hardware description languages.</p>
-            </div>
-            <div class="skill-chips">
-              <span class="chip">Verilog</span>
-              <span class="chip">SystemVerilog</span>
-            </div>
+            <h3>Trainee Engineer | <em>Memory Circuit Simulation</em></h3>
+            <dl class="meta">
+              <div><dt>Period</dt><dd>10/2026 – Present</dd></div>
+              <div><dt>Team</dt><dd>Memory (Simulation)</dd></div>
+              <div><dt>Location</dt><dd>Bangladesh</dd></div>
+              <div><dt>Status</dt><dd><span class="badge">Current</span></dd></div>
+            </dl>
+          </article>
+          <div>
+          <p class="tasks-h">Simulation training · Ulkasemi</p>
+          <ol class="tasks">
+            <li class="task glass spot" data-r><span class="n">01</span><p>Designed and verified a custom 88-transistor CMOS IC for a line-following robot by deriving and minimizing four motor-control Boolean equations using truth tables and Karnaugh maps.</p></li>
+            <li class="task glass spot" data-r style="--d:60ms"><span class="n">02</span><p>Characterized nanoscale MOS devices, analyzing NMOS/PMOS I-V curves, fan-out capabilities and propagation delay boundaries.</p></li>
+            <li class="task glass spot" data-r style="--d:120ms"><span class="n">03</span><p>Ran transient analyses on CMOS inverters to quantify propagation delay, static leakage current, duty cycle and operating frequency.</p></li>
+            <li class="task glass spot" data-r style="--d:180ms"><span class="n">04</span><p>Developed custom C shell scripts that automate macro-name extraction from complex design files.</p></li>
+            <li class="task glass spot" data-r style="--d:240ms"><span class="n">05</span><p>Managed netlist extraction and verification flows, exporting CDL netlists from Cadence Virtuoso schematics for testbench simulation.</p></li>
+          </ol>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         EDUCATION
-         ====================================================================== -->
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="sh">
+          <div>
+            <span class="eyebrow" data-r>02 · Projects</span>
+            <h2 class="h2" data-r style="--d:60ms">Selected projects</h2>
+            <p class="sub" data-r style="--d:120ms">Each project has its own page with the key numbers (and the conditions they were measured under), waveforms, layout evidence, and a plain statement of what was and was not verified.</p>
+          </div>
+          <div class="filters glass" id="filters" role="group" aria-label="Filter projects" data-r style="--d:160ms">
+            <span class="ind" aria-hidden="true"></span>
+            <button type="button" data-f="all" aria-pressed="true">All</button>
+            <button type="button" data-f="design" aria-pressed="false">Circuit design</button>
+            <button type="button" data-f="layout" aria-pressed="false">Layout &amp; verification</button>
+            <button type="button" data-f="device" aria-pressed="false">Characterization</button>
+          </div>
+        </div>
+
+        <div class="grid" id="grid">
+          <article class="card feat glass spot" data-cat="design" data-r>
+            <div class="art"><span class="num">01</span>
+              <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path pathLength="1" d="M20 81C60 81 60 45 100 45"/><path pathLength="1" d="M20 81C60 81 60 117 100 117"/><path pathLength="1" d="M100 45C140 45 140 27 180 27"/><path pathLength="1" d="M100 45C140 45 140 63 180 63"/><path pathLength="1" d="M100 117C140 117 140 99 180 99"/><path pathLength="1" d="M100 117C140 117 140 135 180 135"/><path pathLength="1" d="M180 27C220 27 220 18 260 18"/><path pathLength="1" d="M180 27C220 27 220 36 260 36"/><path pathLength="1" d="M180 63C220 63 220 54 260 54"/><path pathLength="1" d="M180 63C220 63 220 72 260 72"/><path pathLength="1" d="M180 99C220 99 220 90 260 90"/><path pathLength="1" d="M180 99C220 99 220 108 260 108"/><path pathLength="1" d="M180 135C220 135 220 126 260 126"/><path pathLength="1" d="M180 135C220 135 220 144 260 144"/><circle cx="20" cy="81" r="4.5"/><circle cx="260" cy="18" r="3"/><circle cx="260" cy="36" r="3"/><circle cx="260" cy="54" r="3"/><circle cx="260" cy="72" r="3"/><circle cx="260" cy="90" r="3"/><circle cx="260" cy="108" r="3"/><circle cx="260" cy="126" r="3"/><circle cx="260" cy="144" r="3"/></svg>
+            </div>
+            <div class="card-b">
+              <span class="tag">Analog IC Design</span>
+              <h3>1:8 Analog Demultiplexer Using CMOS Transmission Gates</h3>
+              <p>Seven 1:2 transmission-gate cells in a three-stage binary tree, verified for routing, Ron, Cin, ton, bandwidth, charge injection and power.</p>
+              <div class="card-f">
+                <div class="metric"><b>24.51 Ω</b><span>worst-case Ron, full 3-stage path</span></div>
+                <a class="gh" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/1%20to%208%20Analog%20Demultiplexer" target="_blank" rel="noopener" aria-label="View 1:8 Analog Demultiplexer on GitHub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card glass spot" data-cat="layout" data-r style="--d:60ms">
+            <div class="art"><span class="num">02</span>
+              <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="dim" pathLength="1" d="M30 20V140"/><path class="dim" pathLength="1" d="M290 20V140"/><path class="dim" pathLength="1" d="M30 20H290"/><path pathLength="1" d="M90 60V100L130 80Z"/><path pathLength="1" d="M230 60V100L190 80Z"/><path pathLength="1" d="M138 80V45H250V80H230"/><path pathLength="1" d="M182 80V115H70V80H90"/><path pathLength="1" d="M30 80H70"/><path pathLength="1" d="M250 80H290"/><circle cx="134" cy="80" r="4"/><circle cx="186" cy="80" r="4"/><circle cx="70" cy="80" r="3"/><circle cx="250" cy="80" r="3"/></svg>
+            </div>
+            <div class="card-b">
+              <span class="tag">CMOS Memory Design</span>
+              <h3>6T SRAM Cell: Design, Layout, DRC, LVS and RC Extraction</h3>
+              <p>Single-bit 6T SRAM cell from schematic and write/hold/read tests to a DRC-clean, LVS-matched custom layout with an extracted RC netlist.</p>
+              <div class="card-f">
+                <div class="metric"><b>0 errors</b><span>DRC</span></div>
+                <a class="gh" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/6T%20SRAM%20Cell%20Schematic%20DRC%20LVS%20PEX" target="_blank" rel="noopener" aria-label="View 6T SRAM Cell on GitHub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card glass spot" data-cat="layout" data-r>
+            <div class="art"><span class="num">03</span>
+              <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path pathLength="1" stroke-width="3.2" d="M20 30H90"/><path pathLength="1" stroke-width="2.2" d="M20 80H90"/><path pathLength="1" stroke-width="1.2" d="M20 130H90"/><path pathLength="1" d="M90 30C130 30 130 80 170 80"/><path pathLength="1" d="M90 80H170"/><path pathLength="1" d="M90 130C130 130 130 80 170 80"/><path pathLength="1" d="M182 54V106L232 80Z"/><path pathLength="1" d="M232 80H262V50H300"/><circle cx="170" cy="80" r="6"/></svg>
+            </div>
+            <div class="card-b">
+              <span class="tag">Mixed-Signal VLSI</span>
+              <h3>Low-Power CMOS Multi-Sensor Threshold Classifier</h3>
+              <p>Six-transistor weighted-threshold alarm circuit, carried through DC/transient simulation, layout, DRC, LVS and RCX.</p>
+              <div class="card-f">
+                <div class="metric"><b>105.4 µW</b><span>average transient power</span></div>
+                <a class="gh" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/Low-Power_CMOS_Multi-Sensor_Threshold_Classifier_LVS_DRC_RCX" target="_blank" rel="noopener" aria-label="View Threshold Classifier on GitHub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card glass spot" data-cat="device" data-r style="--d:60ms">
+            <div class="art"><span class="num">04</span>
+              <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="dim" pathLength="1" d="M30 15V140H300"/><path pathLength="1" d="M30 140C55 70 85 55 300 52"/><path pathLength="1" d="M30 140C55 92 90 78 300 76"/><path pathLength="1" d="M30 140C55 112 95 102 300 100"/></svg>
+            </div>
+            <div class="card-b">
+              <span class="tag">Device Characterization</span>
+              <h3>MOSFET Characterization and gm/Id Analysis</h3>
+              <p>NMOS and PMOS DC characterization on TSMC 180 nm BSIM3 models in LTspice: Id–Vgs, Id–Vds, gm, gm/Id and small-signal parameters.</p>
+              <div class="card-f">
+                <div class="metric"><b>≈ 4.0 mA/V</b><span>NMOS gm</span></div>
+                <a class="gh" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/MOSFET_Characterization_Suite" target="_blank" rel="noopener" aria-label="View MOSFET Characterization on GitHub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card glass spot" data-cat="design" data-r style="--d:120ms">
+            <div class="art"><span class="num">05</span>
+              <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="dim" pathLength="1" d="M20 80H300"/><path pathLength="1" d="M20 80C35 30 55 30 70 80S105 130 120 80S155 30 170 80S205 130 220 80S255 30 270 80S300 120 300 80"/><path class="dim" pathLength="1" transform="translate(16 0)" d="M20 80C35 30 55 30 70 80S105 130 120 80S155 30 170 80S205 130 220 80S255 30 270 80S300 120 300 80"/></svg>
+            </div>
+            <div class="card-b">
+              <span class="tag">Analog Signal Processing</span>
+              <h3>0–90° Voltage-Controlled All-Pass Phase Shifter</h3>
+              <p>First-order active all-pass stage whose phase is set by an NMOS acting as a voltage-controlled resistor.</p>
+              <div class="card-f">
+                <div class="metric"><b>1.18° → 90.66°</b><span>phase at 10 kHz</span></div>
+                <a class="gh" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/All_Pass_Phase_Shifter_Circuit" target="_blank" rel="noopener" aria-label="View All-Pass Phase Shifter on GitHub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card glass spot" data-cat="design" data-r>
+            <div class="art"><span class="num">06</span>
+              <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="dim" pathLength="1" d="M20 15V140H300"/><path class="dim" pathLength="1" d="M20 30H300"/><path class="dim" pathLength="1" d="M20 52H300"/><path pathLength="1" d="M20 112C70 50 120 36 160 36S250 50 300 108"/></svg>
+            </div>
+            <div class="card-b">
+              <span class="tag">Analog IC Design</span>
+              <h3>1.45 V Bandgap Reference Circuit</h3>
+              <p>PTAT/CTAT bandgap core tuned for minimum drift, followed by a ×1.24 gain stage to reach the 1.4–1.5 V target.</p>
+              <div class="card-f">
+                <div class="metric"><b>≈ 14.2 ppm/°C</b><span>temperature coefficient</span></div>
+                <a class="gh" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/Bandgap_Reference_Voltage_Circuit" target="_blank" rel="noopener" aria-label="View Bandgap Reference on GitHub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card feat glass spot" data-cat="layout" data-r style="--d:60ms">
+            <div class="art"><span class="num">07</span>
+              <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path pathLength="1" d="M40 28H280V64H40Z"/><path pathLength="1" d="M40 96H280V132H40Z"/><path pathLength="1" d="M150 14V146H170V14Z"/><path class="dim" pathLength="1" d="M64 40h12v12H64Z"/><path class="dim" pathLength="1" d="M244 40h12v12H244Z"/><path class="dim" pathLength="1" d="M64 108h12v12H64Z"/><path class="dim" pathLength="1" d="M244 108h12v12H244Z"/><path pathLength="1" d="M250 52V108"/></svg>
+            </div>
+            <div class="card-b">
+              <span class="tag">Layout and Verification</span>
+              <h3>CMOS Inverter Full-Custom Layout</h3>
+              <p>Schematic-to-layout flow for a 1.0 V inverter in GPDK 90 nm, closed with zero DRC errors and a clean LVS match.</p>
+              <div class="card-f">
+                <div class="metric"><b>0 errors</b><span>DRC</span></div>
+                <a class="gh" href="https://github.com/ahmedlutfeinam999/VLSI-Projects/tree/main/Analog/CMOS_Inverter_Layout_Project_LVS_and_DRC" target="_blank" rel="noopener" aria-label="View CMOS Inverter Layout on GitHub"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap">
+        <div class="sh">
+          <div>
+            <span class="eyebrow" data-r>03 · Skills</span>
+            <h2 class="h2" data-r style="--d:60ms">EDA &amp; capabilities</h2>
+          </div>
+        </div>
+        <div class="skills glass" data-r>
+          <div class="tabs" role="tablist" aria-label="Skill areas" id="tabs">
+            <span class="ind" aria-hidden="true"></span>
+            <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span>01</span>Analog / mixed-signal</button>
+            <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span>02</span>Layout &amp; verification</button>
+            <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span>03</span>Scripting &amp; flows</button>
+            <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span>04</span>Simulation tools</button>
+            <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><span>05</span>Also familiar with</button>
+          </div>
+          <div class="panels">
+            <div class="panel on" role="tabpanel" id="p1" aria-labelledby="t1"><h3>Analog / mixed-signal design</h3><p>Transistor-level schematic design and bias tuning.</p><div class="chips"><span>Bandgap references</span><span>Transmission-gates</span><span>All-pass phase shifter</span><span>6T SRAM cell</span><span>Weighted threshold logic</span><span>gm/Id sizing</span></div></div>
+            <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2"><h3>Layout and verification</h3><p>Custom layout, physical verification, parasitic extraction.</p><div class="chips"><span>Custom IC layout</span><span>DRC / LVS</span><span>RCX / RC extraction</span><span>Assura</span></div></div>
+            <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3"><h3>Scripting and flows</h3><p>Design automation and netlist handling.</p><div class="chips"><span>C shell (csh)</span><span>CDL netlist export</span><span>Git / GitHub</span></div></div>
+            <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4"><h3>Simulation tools</h3><p>EDA and SPICE simulators.</p><div class="chips"><span>Cadence Virtuoso / Spectre</span><span>LTspice</span><span>PSpice</span><span>Proteus</span></div></div>
+            <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5"><h3>Also familiar with</h3><p>Hardware description languages.</p><div class="chips"><span>Verilog</span><span>SystemVerilog</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
     <section id="education">
       <div class="wrap">
-        <div class="sec-header">
-          <span class="sec-kicker" data-reveal>04 // Academic Foundation</span>
-          <h2 class="sec" data-chars>Education</h2>
+        <div class="sh">
+          <div>
+            <span class="eyebrow" data-r>04 · Education</span>
+            <h2 class="h2" data-r style="--d:60ms">Academic foundation</h2>
+          </div>
         </div>
-
-        <div class="edu-stack">
-          <article class="edu-card" style="--i:0">
-            <div>
-              <span class="chip mono">2022 – 2026</span>
-              <h3>B.Sc. Engg. in Electrical &amp; Electronic Engineering</h3>
-              <p class="org">Islamic University of Technology (IUT-OIC), Gazipur</p>
+        <div class="edu">
+          <article class="ed glass spot" data-r>
+            <div class="ed-top">
+              <span class="ed-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>
+              <span class="yr">2022 – 2026</span>
             </div>
-            <p class="grade">
-              <span class="g-l">CGPA</span>
-              <span class="g-v"><b data-count="3.49" data-dec="2">3.49</b><span>/ 4.00</span></span>
-            </p>
+            <h3>B.Sc. Engg. in Electrical &amp; Electronic Engineering</h3>
+            <p>Islamic University of Technology (IUT-OIC), Gazipur</p>
           </article>
-
-          <article class="edu-card" style="--i:1">
-            <div>
-              <span class="chip mono">2019 – 2021</span>
-              <h3>Higher Secondary Certificate (HSC)</h3>
-              <p class="org">RAJUK Uttara Model College, Dhaka</p>
+          <article class="ed glass spot" data-r style="--d:80ms">
+            <div class="ed-top">
+              <span class="ed-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2Z"/><path d="M8 8h6"/></svg></span>
+              <span class="yr">2019 – 2021</span>
             </div>
-            <p class="grade">
-              <span class="g-l">GPA</span>
-              <span class="g-v"><b data-count="5" data-dec="2">5.00</b><span>/ 5.00</span></span>
-            </p>
+            <h3>Higher Secondary Certificate (HSC)</h3>
+            <p>RAJUK Uttara Model College, Dhaka</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact glass" data-r>
+          <span class="eyebrow">05 · Contact</span>
+          <h2 class="h2">Get in touch</h2>
+          <p class="sub">Analog and mixed-signal IC design, layout and verification.</p>
+          <div class="mailbox">
+            <a href="mailto:inamlutfe@gmail.com">inamlutfe@gmail.com</a>
+            <button class="copy" type="button" id="copy" data-email="inamlutfe@gmail.com">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy
+            </button>
+          </div>
+          <div class="cta">
+            <a class="btn btn-glass mag" href="https://bd.linkedin.com/in/ahmedlutfeinam9" target="_blank" rel="noopener">LinkedIn <span class="arr ne">↗</span></a>
+            <a class="btn btn-glass mag" href="https://github.com/ahmedlutfeinam999/VLSI-Projects" target="_blank" rel="noopener">GitHub <span class="arr ne">↗</span></a>
+            <a class="btn btn-glass mag" href="https://drive.google.com/file/d/1gw9jbd5is0-A3e2ENfgIUw5Nmh4mtkzG/view?usp=sharing" target="_blank" rel="noopener">View CV <span class="arr ne">↗</span></a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ========================================================================
-       FOOTER
-       ======================================================================== -->
-  <footer class="site-footer" id="contact">
-    <div class="wrap">
-      <span class="sec-kicker" data-reveal>Get in touch</span><br>
-      <a class="mail" href="mailto:inamlutfe@gmail.com" data-chars data-cursor="Email">inamlutfe@gmail.com</a>
-      <div class="foot-links" data-reveal>
-        <a class="btn ghost" href="https://bd.linkedin.com/in/ahmedlutfeinam9" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn ghost" href="https://github.com/ahmedlutfeinam999/VLSI-Projects" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn ghost" href="https://drive.google.com/file/d/1gw9jbd5is0-A3e2ENfgIUw5Nmh4mtkzG/view?usp=sharing" target="_blank" rel="noopener">View CV ↗</a>
-      </div>
-      <div class="foot-bottom">
-        <p>© <span id="year"></span> Ahmed Lutfe Inam</p>
-        <a href="#about" id="toTop">Back to top ↑</a>
-      </div>
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="year">2026</span> Ahmed Lutfe Inam</span>
+      <span class="mono">Dhaka, BD · <span id="clock">--:--</span> GMT+6</span>
+      <a href="#about">Back to top ↑</a>
     </div>
-    <div class="foot-giant" aria-hidden="true">Ahmed Lutfe Inam</div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <button class="totop glass" id="totop" type="button" aria-label="Back to top">
+    <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle id="ring" cx="24" cy="24" r="22.5"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    (function () {
-      'use strict';
+  (function () {
+    'use strict';
+    var root = document.documentElement;
+    var motion = root.classList.contains('motion');
+    var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var lenis = null;
+    function $(s, c) { return (c || document).querySelector(s); }
+    function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
 
-      var root = document.documentElement;
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      var lenis = null;
+    /* Basics */
+    $('#year').textContent = new Date().getFullYear();
+    function tick() { try { $('#clock').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); } catch (e) {} }
+    tick(); setInterval(tick, 20000);
 
-      function $(s, c) { return (c || document).querySelector(s); }
-      function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+    /* Theme */
+    var meta = $('meta[name="theme-color"]'), themeBtn = $('#theme');
+    function applyTheme(n) { root.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {} meta.setAttribute('content', n === 'dark' ? '#050505' : '#F4F3F0'); }
+    applyTheme(root.getAttribute('data-theme'));
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      if (!document.startViewTransition || !motion) { applyTheme(next); return; }
+      var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      document.startViewTransition(function () { applyTheme(next); }).ready.then(function () {
+        root.animate({ clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 800, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' });
+      }).catch(function () {});
+    });
 
-      /* ---------------------------------------------------------------
-         BASICS (work even if CDN scripts fail)
-         --------------------------------------------------------------- */
-      var yearEl = $('#year');
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    /* Mobile sheet */
+    var menu = $('#menu'), sheet = $('#sheet');
+    function setSheet(o) { sheet.classList.toggle('open', o); menu.setAttribute('aria-expanded', String(o)); menu.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+    menu.addEventListener('click', function () { setSheet(!sheet.classList.contains('open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setSheet(false); });
+    document.addEventListener('click', function (e) { if (sheet.classList.contains('open') && !e.target.closest('#sheet, #menu')) setSheet(false); });
 
-      // Theme toggle with circular view-transition reveal
-      var themeBtn = $('#theme');
-      function applyTheme(next) {
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
-        root.dispatchEvent(new Event('themechange'));
+    /* Smooth anchors */
+    function goTo(id) {
+      var t = id === '#about' ? 0 : document.querySelector(id);
+      if (t === null) return;
+      if (lenis) lenis.scrollTo(t, { duration: 1.3, offset: t === 0 ? 0 : -20 });
+      else if (t === 0) scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' });
+      else t.scrollIntoView({ behavior: motion ? 'smooth' : 'auto' });
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href');
+      if (id.length < 2 || !document.querySelector(id)) return;
+      e.preventDefault(); setSheet(false); goTo(id);
+    });
+    $('#totop').addEventListener('click', function () { goTo('#about'); });
+
+    /* Hero name: words */
+    var nameEl = $('#name'), words = nameEl.textContent.trim().split(' ');
+    nameEl.setAttribute('aria-label', nameEl.textContent.trim());
+    nameEl.innerHTML = '';
+    words.forEach(function (w, i) {
+      var s = document.createElement('span'); s.className = 'wd'; s.textContent = w; s.setAttribute('aria-hidden', 'true');
+      s.style.setProperty('--d', (220 + i * 110) + 'ms');
+      nameEl.appendChild(s); if (i < words.length - 1) nameEl.appendChild(document.createTextNode(' '));
+    });
+
+    /* Art stagger */
+    $$('.art').forEach(function (a) { $$('path', a).forEach(function (p, k) { p.style.setProperty('--k', k); }); });
+
+    /* Count up */
+    function fmt(e, v) { var s = v.toFixed(parseInt(e.dataset.dec || '0', 10)); var p = parseInt(e.dataset.pad || '0', 10); return p ? s.padStart(p, '0') : s; }
+    function countUp(e, delay) {
+      if (!motion || e._d) return; e._d = true;
+      var end = parseFloat(e.dataset.count), t0 = null; e.textContent = fmt(e, 0);
+      setTimeout(function () {
+        requestAnimationFrame(function s(t) {
+          if (t0 === null) t0 = t;
+          var p = clamp((t - t0) / 1600, 0, 1), k = 1 - Math.pow(1 - p, 3);
+          e.textContent = fmt(e, end * k);
+          if (p < 1) requestAnimationFrame(s); else e.textContent = fmt(e, end);
+        });
+      }, delay || 0);
+    }
+
+    /* Reveal */
+    var revealEls = $$('[data-r]');
+    if (motion && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          $$('[data-count]', e.target).forEach(function (n) { countUp(n, 300); });
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      revealEls.forEach(function (n) { io.observe(n); });
+    } else revealEls.forEach(function (n) { n.classList.add('in'); });
+
+    /* Intro */
+    function ready() { root.classList.add('ready'); $$('.stats [data-count]').forEach(function (n, i) { countUp(n, 900 + i * 90); }); }
+    if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })]).then(function () { requestAnimationFrame(ready); });
+    else ready();
+
+    /* Sliding indicator helper */
+    function moveInd(container, target) {
+      var ind = $('.ind', container);
+      if (!ind || !target) { if (ind) ind.style.opacity = 0; return; }
+      var cr = container.getBoundingClientRect(), tr = target.getBoundingClientRect();
+      ind.style.width = tr.width + 'px'; ind.style.height = tr.height + 'px';
+      ind.style.transform = 'translate(' + (tr.left - cr.left + container.scrollLeft) + 'px,' + (tr.top - cr.top + container.scrollTop) + 'px)';
+      ind.style.opacity = 1;
+      if (container.scrollWidth > container.clientWidth + 2) {
+        var left = target.offsetLeft - 16;
+        container.scrollTo({ left: Math.max(0, left), behavior: motion ? 'smooth' : 'auto' });
       }
-      themeBtn.addEventListener('click', function () {
-        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        if (!document.startViewTransition || reduce) { applyTheme(next); return; }
-        var rect = themeBtn.getBoundingClientRect();
-        var x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
-        var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-        var t = document.startViewTransition(function () { applyTheme(next); });
-        t.ready.then(function () {
-          root.animate(
-            { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
-            { duration: 850, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
-          );
-        }).catch(function () {});
+    }
+
+    /* Project filter with FLIP */
+    var filters = $('#filters'), cards = $$('#grid .card');
+    function setFilter(btn) {
+      $$('button', filters).forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      moveInd(filters, btn);
+      var f = btn.dataset.f;
+      var first = new Map(); cards.forEach(function (c) { if (!c.classList.contains('hidden')) first.set(c, c.getBoundingClientRect()); });
+      cards.forEach(function (c) {
+        var show = f === 'all' || c.dataset.cat === f;
+        c.classList.toggle('hidden', !show);
+        if (show) c.classList.add('in');
       });
-
-      // Mobile menu
-      var header = $('#header'), menuBtn = $('#menu'), mnav = $('#mnav');
-      function setMenu(open) {
-        header.classList.toggle('open', open);
-        mnav.classList.toggle('open', open);
-        root.classList.toggle('menu-open', open);
-        menuBtn.setAttribute('aria-expanded', String(open));
-        mnav.setAttribute('aria-hidden', String(!open));
-        if (lenis) { if (open) lenis.stop(); else lenis.start(); }
-      }
-      menuBtn.addEventListener('click', function () { setMenu(!mnav.classList.contains('open')); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mnav.classList.contains('open')) setMenu(false); });
-
-      // Header background on scroll
-      function onScrollHeader() { header.classList.toggle('scrolled', window.scrollY > 40); }
-      window.addEventListener('scroll', onScrollHeader, { passive: true });
-      onScrollHeader();
-
-      // Anchor links (smooth, Lenis-aware)
-      document.addEventListener('click', function (e) {
-        var a = e.target.closest('a[href^="#"]');
-        if (!a) return;
-        var id = a.getAttribute('href');
-        if (id.length < 2) return;
-        var target = document.querySelector(id);
-        if (!target) return;
-        e.preventDefault();
-        if (mnav.classList.contains('open')) setMenu(false);
-        if (lenis) { lenis.scrollTo(id === '#about' ? 0 : target, { duration: 1.6 }); }
-        else { target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
-      });
-
-      var hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
-      if (!hasGsap) {
-        initCanvas(null);
-        return;
-      }
-
-      gsap.registerPlugin(ScrollTrigger);
-
-      /* ---------------------------------------------------------------
-         SMOOTH SCROLL (Lenis) + scroll speed meter
-         --------------------------------------------------------------- */
-      if (!reduce && typeof window.Lenis !== 'undefined') {
-        lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
-        lenis.on('scroll', ScrollTrigger.update);
-        gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-        gsap.ticker.lagSmoothing(0);
-      }
-
-      var speed = 0, lastY = window.scrollY;
-      gsap.ticker.add(function () {
-        var y = window.scrollY;
-        var v = Math.abs(y - lastY);
-        lastY = y;
-        speed += (v - speed) * 0.12;
-      });
-
-      /* ---------------------------------------------------------------
-         HERO SIGNAL CANVAS
-         --------------------------------------------------------------- */
-      function initCanvas(getSpeed) {
-        var canvas = $('#scopeCanvas');
-        if (!canvas) return;
-        var ctx = canvas.getContext('2d');
-        var W = 0, H = 0, phase = 0, boost = 0, visible = true;
-        var colors = { accent: '#FF6B3D', text: '#EFEBE3' };
-        var mouse = { x: -9999, p: 0, target: 0 };
-        var hero = canvas.parentElement;
-
-        function readColors() {
-          var cs = getComputedStyle(root);
-          colors.accent = cs.getPropertyValue('--accent').trim() || colors.accent;
-          colors.text = cs.getPropertyValue('--text').trim() || colors.text;
+      // Feature layout only in "All"
+      cards[0].classList.toggle('feat', f === 'all');
+      cards[6].classList.toggle('feat', f === 'all');
+      if (!motion) return;
+      cards.forEach(function (c) {
+        if (c.classList.contains('hidden')) return;
+        var last = c.getBoundingClientRect(), f0 = first.get(c);
+        if (f0) {
+          var dx = f0.left - last.left, dy = f0.top - last.top, sx = f0.width / last.width, sy = f0.height / last.height;
+          c.animate([{ transformOrigin: 'top left', transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')' }, { transformOrigin: 'top left', transform: 'none' }], { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        } else {
+          c.animate([{ opacity: 0, transform: 'scale(.94)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
         }
-        function resize() {
-          var r = canvas.getBoundingClientRect();
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.max(1, Math.round(r.width * dpr));
-          canvas.height = Math.max(1, Math.round(r.height * dpr));
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          W = r.width; H = r.height;
-          if (reduce) frame(true);
-        }
-        function wave(cy, amp, freq, ph, alpha, lw, color) {
-          ctx.beginPath();
-          ctx.globalAlpha = alpha;
-          ctx.strokeStyle = color;
-          ctx.lineWidth = lw;
-          for (var x = 0; x <= W; x += 4) {
-            var env = Math.sin(Math.PI * (x / W));
-            var y = cy + Math.sin(x * freq + ph) * amp * (0.45 + 0.55 * env);
-            var dx = x - mouse.x;
-            var bump = Math.exp(-(dx * dx) / (2 * 150 * 150));
-            y += Math.sin(x * freq * 2.2 + ph * 1.7) * amp * 0.55 * bump * mouse.p;
-            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          }
-          ctx.stroke();
-        }
-        function frame(staticFrame) {
-          if (!W || !H) return;
-          ctx.clearRect(0, 0, W, H);
-          var amp = H * (0.065 + 0.05 * boost);
-          var cy = H * 0.56;
-          ctx.lineJoin = 'round';
-          wave(cy, amp * 0.55, 0.006, phase * 0.6 + 1.2, 0.12, 1, colors.text);
-          wave(cy, amp * 0.8, 0.021, phase * 1.4 + 2.4, 0.1, 1, colors.text);
-          wave(cy, amp * 0.5, 0.0045, phase * 0.4 + 4.1, 0.1, 1, colors.text);
-          // CH2: 90° phase-shifted copy of CH1 (all-pass output)
-          wave(cy, amp, 0.012, phase - Math.PI / 2, 0.42, 1.5, colors.text);
-          // CH1: reference
-          wave(cy, amp, 0.012, phase, 0.95, 1.9, colors.accent);
-          ctx.globalAlpha = 1;
-        }
-        function loop() {
-          if (visible) {
-            var target = getSpeed ? Math.min(getSpeed() / 55, 1) : 0;
-            boost += (target - boost) * 0.08;
-            mouse.p += (mouse.target - mouse.p) * 0.08;
-            phase += 0.02 + 0.05 * boost;
-            frame();
-          }
-          requestAnimationFrame(loop);
-        }
+      });
+    }
+    $$('button', filters).forEach(function (b) { b.addEventListener('click', function () { setFilter(b); }); });
 
-        readColors();
-        resize();
-        window.addEventListener('resize', resize);
-        root.addEventListener('themechange', function () { readColors(); if (reduce) frame(true); });
-        hero.addEventListener('mousemove', function (e) {
-          var r = canvas.getBoundingClientRect();
-          mouse.x = e.clientX - r.left; mouse.target = 1;
+    /* Skill tabs */
+    var tabs = $('#tabs'), tabBtns = $$('[role="tab"]', tabs);
+    $$('.panel .chips').forEach(function (c) { $$('span', c).forEach(function (s, i) { s.style.setProperty('--i', i); }); });
+    function selectTab(btn, focus) {
+      tabBtns.forEach(function (b) {
+        var on = b === btn;
+        b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+        $('#' + b.getAttribute('aria-controls')).classList.toggle('on', on);
+      });
+      moveInd(tabs, btn);
+      if (focus) btn.focus();
+    }
+    tabBtns.forEach(function (b, i) {
+      b.addEventListener('click', function () { selectTab(b); });
+      b.addEventListener('keydown', function (e) {
+        var k = e.key, n = null;
+        if (k === 'ArrowDown' || k === 'ArrowRight') n = tabBtns[(i + 1) % tabBtns.length];
+        if (k === 'ArrowUp' || k === 'ArrowLeft') n = tabBtns[(i - 1 + tabBtns.length) % tabBtns.length];
+        if (n) { e.preventDefault(); selectTab(n, true); }
+      });
+    });
+
+    /* Spotlight + magnetic */
+    $$('.spot').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+    if (fine && motion) {
+      $$('.mag').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .15).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .25).toFixed(1) + 'px)';
         });
-        hero.addEventListener('mouseleave', function () { mouse.target = 0; });
-        if ('IntersectionObserver' in window) {
-          new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(hero);
-        }
-        if (reduce) { frame(true); } else { loop(); }
-      }
-      initCanvas(function () { return speed; });
+        el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+      });
+    }
 
-      if (reduce) {
-        return; // static, fully visible page
-      }
+    /* Copy email */
+    var toast = $('#toast'), tT;
+    function showToast(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(function () { toast.classList.remove('on'); }, 2000); }
+    $('#copy').addEventListener('click', function () {
+      var em = this.dataset.email;
+      (navigator.clipboard ? navigator.clipboard.writeText(em) : Promise.reject()).then(function () { showToast('Email copied to clipboard'); }, function () { showToast(em); });
+    });
 
-      /* ---------------------------------------------------------------
-         UTILITIES
-         --------------------------------------------------------------- */
-      function splitChars(el) {
-        var text = el.textContent.trim();
-        el.setAttribute('aria-label', text);
-        el.textContent = '';
-        var frag = document.createDocumentFragment();
-        var words = text.split(' ');
-        words.forEach(function (word, wi) {
-          var w = document.createElement('span');
-          w.className = 'w';
-          w.setAttribute('aria-hidden', 'true');
-          Array.prototype.forEach.call(word, function (ch) {
-            var c = document.createElement('span');
-            c.className = 'c';
-            c.textContent = ch;
-            w.appendChild(c);
-          });
-          frag.appendChild(w);
-          if (wi < words.length - 1) frag.appendChild(document.createTextNode(' '));
-        });
-        el.appendChild(frag);
-        return $$('.c', el);
-      }
+    /* Lenis (desktop) */
+    if (motion && fine) {
+      var ls = document.createElement('script');
+      ls.src = 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js'; ls.async = true;
+      ls.onload = function () { if (window.Lenis) lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true }); };
+      document.head.appendChild(ls);
+    }
 
-      function fmt(el, v) {
-        var dec = parseInt(el.dataset.dec || '0', 10);
-        var pad = parseInt(el.dataset.pad || '0', 10);
-        var s = v.toFixed(dec);
-        if (pad) s = s.padStart(pad, '0');
-        return s;
-      }
-      function countUp(el, delay) {
-        var end = parseFloat(el.dataset.count);
-        var o = { v: 0 };
-        el.textContent = fmt(el, 0);
-        gsap.to(o, {
-          v: end, duration: 1.9, delay: delay || 0, ease: 'power3.out',
-          onUpdate: function () { el.textContent = fmt(el, o.v); },
-          onComplete: function () { el.textContent = fmt(el, end); }
-        });
+    /* Layout */
+    var navLinks = $$('#links a'), linksBox = $('#links');
+    var ids = ['about', 'experience', 'projects', 'skills', 'education'];
+    var secs = ids.map(function (id) { return document.getElementById(id); });
+    var active = null;
+    function relayout() {
+      moveInd(filters, $('[aria-pressed="true"]', filters));
+      moveInd(tabs, $('[aria-selected="true"]', tabs));
+      if (active) moveInd(linksBox, $('a[href="#' + active + '"]', linksBox));
+    }
+    var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(relayout, 100); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    addEventListener('load', relayout);
+    relayout();
+
+    /* Loop */
+    var flare = $('#flare'), navWrap = $('#navWrap'), totop = $('#totop'), ring = $('#ring');
+    var RC = 2 * Math.PI * 22.5; ring.style.strokeDasharray = RC;
+    var mx = innerWidth / 2, my = innerHeight / 3, ax = 0, ay = 0, gx = mx, gy = my, seen = false;
+    if (fine) addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; seen = true; }, { passive: true });
+    var lastY = scrollY, hidden = false, lastT = performance.now();
+
+    function loop(now) {
+      var dt = Math.min(64, now - lastT) / 16.667; lastT = now;
+      if (lenis) lenis.raf(now);
+      var y = scrollY, dy = y - lastY; lastY = y;
+      var vh = innerHeight, max = Math.max(1, document.documentElement.scrollHeight - vh);
+
+      if (dy > 4 && y > 300 && !hidden && !sheet.classList.contains('open')) { hidden = true; navWrap.classList.add('hide'); }
+      else if ((dy < -4 || y < 300) && hidden) { hidden = false; navWrap.classList.remove('hide'); }
+
+      totop.classList.toggle('on', y > vh * .8);
+      ring.style.strokeDashoffset = (RC * (1 - clamp(y / max, 0, 1))).toFixed(2);
+
+      var cur = 'about';
+      for (var i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top < vh * .4) cur = ids[i];
+      if ($('#contact').getBoundingClientRect().top < vh * .5) cur = null;
+      if (cur !== active) {
+        active = cur;
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+        moveInd(linksBox, cur ? $('a[href="#' + cur + '"]', linksBox) : null);
       }
 
-      /* ---------------------------------------------------------------
-         PRELOADER + HERO INTRO
-         --------------------------------------------------------------- */
-      gsap.set('.name .line-in', { yPercent: 115, rotate: 3, transformOrigin: '0% 100%' });
-      gsap.set('[data-hero]', { opacity: 0, y: 28 });
-
-      function heroIn() {
-        var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-        tl.to('.name .line-in', { yPercent: 0, rotate: 0, duration: 1.35, stagger: 0.14 })
-          .to('[data-hero]', { opacity: 1, y: 0, duration: 1.1, stagger: 0.09, clearProps: 'transform' }, '-=0.95');
-        $$('.stats [data-count]').forEach(function (el, i) { countUp(el, 0.9 + i * 0.12); });
-        return tl;
+      if (motion && y < vh) {
+        var tx = seen ? (mx / innerWidth - .5) * 120 : 0;
+        ax = lerp(ax, tx, .04 * dt); ay = lerp(ay, y * -0.25, .08 * dt);
+        flare.style.transform = 'translate3d(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px,0)';
       }
-
-      // Play the hero intro right away (once fonts are ready, with a short fallback)
-      var introPlayed = false;
-      function playIntro() { if (introPlayed) return; introPlayed = true; heroIn(); }
-      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(playIntro); }
-      setTimeout(playIntro, 700);
-
-      /* ---------------------------------------------------------------
-         CURSOR + MAGNETIC BUTTONS
-         --------------------------------------------------------------- */
-      if (finePointer) {
-        root.classList.add('has-cursor');
-        var cur = $('#cursor'), curLabel = $('span', cur);
-        gsap.set(cur, { xPercent: -50, yPercent: -50 });
-        var cx = gsap.quickTo(cur, 'x', { duration: 0.4, ease: 'power3' });
-        var cy = gsap.quickTo(cur, 'y', { duration: 0.4, ease: 'power3' });
-        window.addEventListener('mousemove', function (e) { cx(e.clientX); cy(e.clientY); cur.classList.add('on'); });
-        document.addEventListener('mouseleave', function () { cur.classList.remove('on'); });
-        document.addEventListener('mouseover', function (e) {
-          cur.classList.remove('link', 'view');
-          var t = e.target.closest('[data-cursor], a, button');
-          if (!t) return;
-          if (t.dataset.cursor) { cur.classList.add('view'); curLabel.textContent = t.dataset.cursor; }
-          else { cur.classList.add('link'); }
-        });
-
-        $$('.btn, .icon-btn').forEach(function (el) {
-          var xt = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' });
-          var yt = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
-          el.addEventListener('mousemove', function (e) {
-            var r = el.getBoundingClientRect();
-            xt((e.clientX - r.left - r.width / 2) * 0.28);
-            yt((e.clientY - r.top - r.height / 2) * 0.28);
-          });
-          el.addEventListener('mouseleave', function () { xt(0); yt(0); });
-        });
-      }
-
-      // Card spotlight
-      $$('.card').forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          var r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
-
-      /* ---------------------------------------------------------------
-         SCROLL CHOREOGRAPHY
-         --------------------------------------------------------------- */
-      // Initial art state
-      gsap.set('.art path', { strokeDasharray: 1, strokeDashoffset: 1 });
-      gsap.set('.art circle', { opacity: 0 });
-
-      // Reading progress
-      gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.2, refreshPriority: -1 } });
-
-      // Header hides on scroll down, shows on scroll up
-      var headerHidden = false, lastScroll = window.scrollY;
-      window.addEventListener('scroll', function () {
-        var y = window.scrollY;
-        if (mnav.classList.contains('open')) { lastScroll = y; return; }
-        var down = y > lastScroll;
-        if (down && y > 220 && !headerHidden) { headerHidden = true; gsap.to(header, { yPercent: -110, duration: 0.5, ease: 'power3.out' }); }
-        else if ((!down || y <= 220) && headerHidden) { headerHidden = false; gsap.to(header, { yPercent: 0, duration: 0.5, ease: 'power3.out' }); }
-        lastScroll = y;
-      }, { passive: true });
-
-      // Hero parallax out
-      gsap.to('.hero-inner', {
-        yPercent: -10, opacity: 0.0, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-      });
-
-      // Marquee (speed reacts to scroll velocity)
-      var m1 = gsap.to('.marq-1 .marq-track', { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
-      var m2 = gsap.fromTo('.marq-2 .marq-track', { xPercent: -50 }, { xPercent: 0, duration: 46, ease: 'none', repeat: -1 });
-      var msp = 1;
-      gsap.ticker.add(function () {
-        var target = 1 + Math.min(speed / 6, 7);
-        msp += (target - msp) * 0.08;
-        m1.timeScale(msp); m2.timeScale(msp);
-      });
-      gsap.from('.marquee-sec', { opacity: 0, y: 40, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.marquee-sec', start: 'top 92%', toggleActions: 'play none none reverse' } });
-
-      // Kickers / small reveals
-      $$('[data-reveal]').forEach(function (el) {
-        var trig = el.closest('#projects') ? '#projects' : el;
-        gsap.from(el, {
-          y: 30, opacity: 0, duration: 0.95, ease: 'power3.out',
-          scrollTrigger: { trigger: trig, start: el.closest('#projects') ? 'top 70%' : 'top 90%', toggleActions: 'play none none reverse' }
-        });
-      });
-
-      // Character-split headings
-      $$('[data-chars]').forEach(function (el) {
-        var chars = splitChars(el);
-        var inProjects = !!el.closest('#projects');
-        gsap.from(chars, {
-          yPercent: 118, rotate: 5, duration: 1.1, stagger: 0.028, ease: 'power4.out',
-          scrollTrigger: { trigger: inProjects ? '#projects' : el, start: inProjects ? 'top 72%' : 'top 88%', toggleActions: 'play none none reverse' }
-        });
-      });
-
-      // Experience: bullets scrub in, rail fills
-      $$('.exp-item').forEach(function (li) {
-        gsap.fromTo(li, { opacity: 0.18, x: 36 }, {
-          opacity: 1, x: 0, ease: 'none',
-          scrollTrigger: { trigger: li, start: 'top 88%', end: 'top 52%', scrub: true }
-        });
-      });
-      gsap.to('#expFill', {
-        scaleY: 1, ease: 'none',
-        scrollTrigger: { trigger: '.exp-list-wrap', start: 'top 70%', end: 'bottom 62%', scrub: 0.4 }
-      });
-
-      // Projects
-      function drawArt(card, st) {
-        var tl = gsap.timeline(st ? { scrollTrigger: st } : { paused: true });
-        tl.to($$('.art path', card), { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: 0.05 })
-          .to($$('.art circle', card), { opacity: 1, duration: 0.5, stagger: 0.04 }, '-=0.9');
-        return tl;
-      }
-
-      var mm = gsap.matchMedia();
-
-      mm.add('(min-width: 901px)', function () {
-        root.classList.add('hscroll');
-        var pin = $('.h-pin'), track = $('.h-track');
-        var cards = $$('.card', track);
-        var hCount = $('#hCount'), hBar = $('#hBar');
-        function dist() { return Math.max(0, track.offsetWidth - window.innerWidth); }
-
-        // Art animations: driven by each card's real on-screen position, so cards that are
-        // already visible when the section pins (the first ones) still animate.
-        var artTl = cards.map(function (card) { return drawArt(card, null); });
-        var artShown = cards.map(function () { return false; });
-        function checkArt() {
-          cards.forEach(function (card, i) {
-            var left = card.getBoundingClientRect().left;
-            if (left < window.innerWidth * 0.85 && !artShown[i]) { artShown[i] = true; artTl[i].play(); }
-            else if (left > window.innerWidth * 0.97 && artShown[i]) { artShown[i] = false; artTl[i].reverse(); }
-          });
-        }
-        ScrollTrigger.create({ trigger: pin, start: 'top 75%', onEnter: checkArt, onEnterBack: checkArt });
-
-        var hTween = gsap.to(track, {
-          x: function () { return -dist(); },
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pin, pin: true, scrub: 0.7, start: 'top top',
-            end: function () { return '+=' + dist(); },
-            invalidateOnRefresh: true, anticipatePin: 1,
-            onUpdate: function (self) {
-              var i = Math.min(cards.length, Math.round(self.progress * (cards.length - 1)) + 1);
-              hCount.textContent = String(i).padStart(2, '0');
-              hBar.style.transform = 'scaleX(' + self.progress + ')';
-              checkArt();
-            }
-          }
-        });
-
-        return function () { root.classList.remove('hscroll'); };
-      });
-
-      mm.add('(max-width: 900px)', function () {
-        $$('.card').forEach(function (card) {
-          gsap.from(card, { y: 60, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 90%', toggleActions: 'play none none reverse' } });
-          drawArt(card, { trigger: card, start: 'top 80%', toggleActions: 'play none none reverse' });
-        });
-      });
-
-      // Skills
-      gsap.to('.bg-word', {
-        xPercent: -22, ease: 'none',
-        scrollTrigger: { trigger: '#skills', start: 'top bottom', end: 'bottom top', scrub: true }
-      });
-      $$('.skill-row').forEach(function (row) {
-        var tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 88%', toggleActions: 'play none none reverse' } });
-        tl.from(row, { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out' })
-          .from($$('.chip', row), { y: 16, opacity: 0, duration: 0.6, stagger: 0.05, ease: 'power2.out' }, '-=0.5');
-      });
-
-      // Education: sticky stack, previous card recedes
-      var eduCards = $$('.edu-card');
-      eduCards.forEach(function (card, i) {
-        gsap.from(card, { y: 80, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 90%', toggleActions: 'play none none reverse' } });
-        if (eduCards[i + 1]) {
-          gsap.to(card, {
-            scale: 0.94, ease: 'none',
-            scrollTrigger: { trigger: eduCards[i + 1], start: 'top 92%', end: 'top 30%', scrub: true }
-          });
-        }
-        $$('[data-count]', card).forEach(function (el) {
-          ScrollTrigger.create({ trigger: card, start: 'top 80%', once: true, onEnter: function () { countUp(el); } });
-        });
-      });
-
-      // Footer
-      gsap.from('.foot-giant', {
-        yPercent: 45, opacity: 0, ease: 'none',
-        scrollTrigger: { trigger: '.site-footer', start: 'top 85%', end: 'bottom bottom', scrub: true }
-      });
-      gsap.from('.foot-bottom', { opacity: 0, y: 20, duration: 0.8, scrollTrigger: { trigger: '.foot-bottom', start: 'top 98%', toggleActions: 'play none none reverse' } });
-      $('#toTop').addEventListener('click', function (e) {
-        e.preventDefault();
-        if (lenis) lenis.scrollTo(0, { duration: 2 }); else window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      // Active nav link (created last so pin spacing is accounted for)
-      ['about', 'experience', 'projects', 'skills', 'education'].forEach(function (id) {
-        ScrollTrigger.create({
-          trigger: '#' + id, start: 'top 55%', end: 'bottom 55%', refreshPriority: -1,
-          onToggle: function (self) {
-            if (!self.isActive) return;
-            $$('.nav a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
-          }
-        });
-      });
-
-      // Refresh once fonts / assets settle
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
-      window.addEventListener('load', function () { ScrollTrigger.refresh(); });
-    })();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+    window.__booted = true;
+  })();
   </script>
 </body>
 </html>
