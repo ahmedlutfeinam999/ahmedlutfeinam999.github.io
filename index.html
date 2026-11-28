@@ -408,9 +408,19 @@
       .now { font-size: 12.5px; flex-wrap: wrap; justify-content: center; }
       .task { padding: 16px; grid-template-columns: 1fr; gap: 10px; }
     }
+    /* ---- Optical centring: Instrument Sans / JetBrains Mono sit slightly high in their line box,
+       so labels inside pills get a 1px nudge down to centre the letters, not the line box ---- */
+    .links a { padding: 8px 13px 6px; }
+    .filters button { padding: 8px 14px 6px; }
+    .copy { padding-top: 2px; }
+    .yr { padding: 5.5px 10px 2.5px; }
+    .task .n { padding-top: 2px; }
+    .chips span { padding: 9px 13px 7px; }
+    .badge { padding: 3.5px 9px 2.5px; }
+
     /* ---- Comfortable tap targets everywhere ---- */
     .now { padding: 8px 0; }
-    .mailbox a { padding: 10px 0; }
+    .mailbox a { padding: 11px 0 9px; }
     .foot a { padding: 10px 0; }
 
     /* ---- Phone refinements ---- */
@@ -426,7 +436,8 @@
       .filters { width: 100%; }
       .panels { padding: 18px 16px; min-height: 0; }
       .chips { gap: 6px; margin-top: 16px; }
-      .chips span { font-size: 12.5px; padding: 7px 11px; }
+      .chips span { font-size: 12.5px; padding: 8px 11px 6px; }
+      .tabs button { padding: 11px 14px 9px; }
       .role { padding: 20px; }
       .ed { padding: 20px; }
       .card { padding: 12px; }
@@ -536,11 +547,12 @@
               <span class="logo" aria-hidden="true">U</span>
               <div><b>Ulkasemi</b><span>FTDS · Memory Team</span></div>
             </div>
-            <h3>Trainee Engineer - <em>Memory Circuit Simulation</em></h3>
+            <h3>Trainee Engineer | <em>Memory Circuit Simulation</em></h3>
             <dl class="meta">
               <div><dt>Period</dt><dd>10/2026 – Present</dd></div>
               <div><dt>Team</dt><dd>Memory (Simulation)</dd></div>
-              <div><dt>Location</dt><dd>Dhaka, Bangladesh</dd></div>
+              <div><dt>Location</dt><dd>Bangladesh</dd></div>
+              <div><dt>Status</dt><dd><span class="badge">Current</span></dd></div>
             </dl>
           </article>
           <div>
@@ -889,7 +901,10 @@
       if (!ind || !target) { if (ind) ind.style.opacity = 0; return; }
       var cr = container.getBoundingClientRect(), tr = target.getBoundingClientRect();
       ind.style.width = tr.width + 'px'; ind.style.height = tr.height + 'px';
-      ind.style.transform = 'translate(' + (tr.left - cr.left + container.scrollLeft) + 'px,' + (tr.top - cr.top + container.scrollTop) + 'px)';
+      // The indicator is positioned inside the container's border, so subtract the border width
+      var x = tr.left - cr.left - container.clientLeft + container.scrollLeft;
+      var y = tr.top - cr.top - container.clientTop + container.scrollTop;
+      ind.style.transform = 'translate(' + x + 'px,' + y + 'px)';
       ind.style.opacity = 1;
       if (container.scrollWidth > container.clientWidth + 2) {
         var left = target.offsetLeft - 16;
